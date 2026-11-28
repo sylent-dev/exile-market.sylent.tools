@@ -2,6 +2,12 @@
 
 The detail of the steps of [roadmap.md](../roadmap.md) whose pull request is merged, the most recent first. `roadmap.md` keeps one line per step done.
 
+## 5j. Stylelint 18
+
+Pull request: [#43](https://github.com/sylent-dev/exile-market.sylent.tools/pull/43).
+
+`stylelint` 18.1.0 and `stylelint-config-standard` 41.1.0 installed together by hand, since each needs the other and Dependabot's pull requests failed at `npm ci` one without the other (#19 and #20, #38 and #39); a `stylelint` group in `.github/dependabot.yml` (with `stylelint-config-html` and `postcss-html`, which also need each other), so that their next major versions come as one pull request; `npm run check` run again for the five new rules of `stylelint-config-recommended` 19 on the CSS of #36 and #41; before 2026-12-04, not to change the tools in the last week before Path of Exile 2 1.0 (chosen from the backlog on 2026-11-28 while 5e waits for the domiciliation). Tools: build, code review.
+
 ## 5i. Join us on Discord
 
 Pull request: [#41](https://github.com/sylent-dev/exile-market.sylent.tools/pull/41).
