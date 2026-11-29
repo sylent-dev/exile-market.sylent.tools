@@ -25,6 +25,8 @@
   .page-tabs { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px; background: #1b1d20; border-bottom: 1px solid #3a3f45; font: 14px/1.4 system-ui, sans-serif; }
   .page-tabs .group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
   .page-tabs .group > span { margin-right: 4px; color: #adb5bd; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .page-tabs .group > span.sub { margin: 0 2px 0 8px; color: #6c757d; font-size: 11px; }
+  .page-tabs .replay { border-color: #a80f18; }
   .page-tabs button { padding: 4px 10px; border: 1px solid #3a3f45; border-radius: 4px; background: #24272b; color: #dee2e6; font: inherit; cursor: pointer; }
   .page-tabs button[aria-pressed="true"] { background: #e9ecef; color: #1b1d20; border-color: #e9ecef; }
   .page-header { padding: 18px 16px; color: #e9ecef; font: 14px/1.5 system-ui, sans-serif; }
@@ -69,26 +71,77 @@
   /* ———— The footer. ———— */
   .site-footer { container-type: inline-size; padding-block: var(--space-10) var(--space-8); background-image: var(--grid-image); background-size: 40px 40px; color: var(--color-text-weak); font-size: var(--size-label); }
 
-  /* The four headings, side by side on a computer, two by two on a phone. */
-  .footer-columns { display: grid; grid-template-columns: repeat(4, max-content); gap: var(--space-8) var(--space-20); }
-  @container (width <= 720px) { .footer-columns { grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-4); } }
-  .footer-column ul { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
-  .footer-column .note { display: block; color: var(--color-text-faint); font-size: 13px; }
-
-  /* Headings, three treatments (?heading=). */
-  .footer-column h2 { color: var(--color-text-faint); font: 700 12px / 1.2 var(--font-text); letter-spacing: 0.08em; text-transform: uppercase; }
-  [data-heading="white"] .footer-column h2 { color: var(--color-text); font: var(--weight-title) var(--size-label) / 1.2 var(--font-title); letter-spacing: -0.01em; text-transform: none; }
-  [data-heading="line"] .footer-column h2 { padding-top: var(--space-3); border-top: 1px solid var(--color-button-line); }
-
-  /* Links, two treatments (?links=). */
+  /* The four headings, side by side on a computer, one under the other on a phone (owner,
+     2026-11-29). */
+  .footer-columns { display: grid; grid-template-columns: repeat(4, max-content); gap: var(--space-8) var(--space-20); counter-reset: column; }
+  .wide-columns .footer-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--space-12); }
+  @container (width <= 720px) { .footer-columns, .wide-columns .footer-columns { grid-template-columns: 1fr; gap: var(--space-8); } }
+  .footer-column { position: relative; counter-increment: column; }
+  .footer-column ul { position: relative; display: grid; gap: var(--space-2); margin-top: var(--space-3); }
   .site-footer a { color: var(--color-accent); text-decoration: none; }
   .site-footer a:hover { color: var(--color-text); }
-  [data-links="white"] .site-footer .footer-column a { color: var(--color-text); }
-  [data-links="white"] .site-footer .footer-column a:hover { color: var(--color-accent); }
+
+  /* ———— The headings, twelve treatments (?heading=). ———— */
+  .footer-column h2 { color: var(--color-text); font: 700 12px / 1.2 var(--font-title); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* Normal. */
+  /* N1 · White capitals, widely spaced. */
+  [data-heading="n1"] .footer-column h2 { font-weight: 600; letter-spacing: 0.18em; }
+  /* N2 · The serif italic of the subtitle, in grey. */
+  [data-heading="n2"] .footer-column h2 { color: var(--color-text-weak); font: italic 500 23px / 1 var(--font-subtitle); letter-spacing: 0; text-transform: none; }
+  /* N3 · Numbered, 01 to 04, the number in grey. */
+  [data-heading="n3"] .footer-column h2 { font: 800 15px / 1.2 var(--font-title); letter-spacing: -0.01em; text-transform: none; }
+  [data-heading="n3"] .footer-column h2::before { content: counter(column, decimal-leading-zero); margin-right: 10px; color: var(--color-text-faint); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+
+  /* High. */
+  /* E1 · A dash of deep red before white capitals. */
+  [data-heading="e1"] .footer-column h2 { letter-spacing: 0.14em; }
+  [data-heading="e1"] .footer-column h2::before { content: ""; display: inline-block; width: 18px; height: 2px; margin-right: 10px; vertical-align: middle; background: var(--color-accent-deep); }
+  /* E2 · A large title ending in a red full stop, like the headline. */
+  [data-heading="e2"] .footer-column h2 { font: 800 22px / 1 var(--font-title); letter-spacing: -0.045em; white-space: nowrap; text-transform: none; }
+  [data-heading="e2"] .footer-column h2::after { content: "."; color: var(--color-accent); }
+  /* E3 · A red shard before the capitals, a piece of the burst of the first screen. */
+  [data-heading="e3"] .footer-column h2 { display: flex; gap: 10px; align-items: center; letter-spacing: 0.12em; }
+  [data-heading="e3"] .footer-column h2::before { content: ""; width: 11px; height: 11px; background: var(--color-accent); clip-path: polygon(0 10%, 100% 0, 55% 100%); }
+
+  /* Explosive. */
+  /* X1 · A huge red watermark behind the links, like the 404 of the not-found page. */
+  [data-heading="x1"] .footer-column { padding-top: 6px; }
+  [data-heading="x1"] .footer-column h2 { color: var(--color-accent); font: 800 30px / 0.9 var(--font-title); letter-spacing: -0.05em; text-transform: none; white-space: nowrap; opacity: 0.22; }
+  [data-heading="x1"] .footer-column ul { margin-top: -14px; padding-left: 4px; }
+  /* X2 · A chromatic split, red and white ghosts beside the title, that shakes under the pointer. */
+  [data-heading="x2"] .footer-column h2 { font: 800 17px / 1.1 var(--font-title); letter-spacing: 0.02em; text-shadow: -2px 0 var(--color-accent-deep), 2px 0 #ffffff40; }
+  [data-heading="x2"] .footer-column:hover h2 { animation: x2-glitch 0.35s steps(2) infinite; }
+  @keyframes x2-glitch { 0% { text-shadow: -3px 0 var(--color-accent-deep), 3px 0 #ffffff40; transform: translateX(1px); } 50% { text-shadow: 3px 1px var(--color-accent-deep), -2px -1px #ffffff40; transform: translateX(-1px); } 100% { text-shadow: -2px 0 var(--color-accent-deep), 2px 0 #ffffff40; } }
+  /* X3 · White capitals on a blade of deep red, its corner cut. */
+  [data-heading="x3"] .footer-column h2 { display: inline-block; padding: 6px 18px 6px 10px; background: var(--color-accent-deep); font-weight: 800; letter-spacing: 0.1em; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+
+  /* Discovery. */
+  /* D1 · A terminal: « > legal », typed once in sight, with a red cursor. */
+  [data-heading="d1"] .footer-column h2 { color: var(--color-text-weak); font: 500 14px / 1.2 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; letter-spacing: 0; text-transform: lowercase; }
+  [data-heading="d1"] .footer-column h2::before { content: "> "; color: var(--color-text-faint); }
+  [data-heading="d1"] .footer-column h2 .typed { display: inline-block; max-width: 0; vertical-align: bottom; overflow: hidden; white-space: nowrap; }
+  [data-heading="d1"] .footer-column h2::after { content: ""; display: inline-block; width: 8px; height: 2px; margin-left: 2px; vertical-align: baseline; background: var(--color-accent); animation: d1-caret 1s steps(1) infinite; }
+  [data-heading="d1"] .is-typing .footer-column h2 .typed { max-width: 20ch; animation: d1-type 0.6s steps(12) both; animation-delay: calc(var(--index) * 0.5s); }
+  @keyframes d1-type { from { max-width: 0; } to { max-width: 20ch; } }
+  @keyframes d1-caret { 50% { opacity: 0; } }
+  /* D2 · An item tooltip: the title centered between two red lines that fade outwards. */
+  [data-heading="d2"] .footer-column { text-align: center; }
+  [data-heading="d2"] .footer-column h2 { display: flex; gap: 10px; align-items: center; font-weight: 700; letter-spacing: 0.16em; white-space: nowrap; }
+  [data-heading="d2"] .footer-column h2::before, [data-heading="d2"] .footer-column h2::after { content: ""; flex: 1; min-width: 16px; height: 1px; background: linear-gradient(to right, transparent, var(--color-accent-deep)); }
+  [data-heading="d2"] .footer-column h2::after { transform: scaleX(-1); }
+  /* D3 · Channels of the Discord server: « # legal », the hash in deep red. */
+  [data-heading="d3"] .footer-column h2 { color: var(--color-text-weak); font: 700 15px / 1.2 var(--font-title); letter-spacing: 0; text-transform: none; transition: color 0.2s; }
+  [data-heading="d3"] .footer-column h2::before { content: "#"; margin-right: 5px; color: var(--color-accent-deep); font-size: 18px; font-weight: 800; }
+  [data-heading="d3"] .footer-column:hover h2 { color: var(--color-text); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site *, .site *::before, .site *::after { animation: none !important; transition: none !important; }
+    [data-heading="d1"] .footer-column h2 .typed { max-width: none; }
+  }
 
   /* The last row: the disclaimer on the left, the name on the right. */
   .footer-end { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4) var(--space-8); margin-top: var(--space-12); }
-  [data-separator="line"] .footer-end { padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
 
   /* The name at the size of the header, at the bottom right, clear of the back-to-top button
      (same rule as site-footer.astro). */
@@ -107,18 +160,25 @@
 <nav class="page-tabs" id="tabs" aria-label="Variants"></nav>
 <header class="page-header">
   <h1>Step 5k · The footer by category</h1>
-  <p><strong>Decided (owner, 2026-11-29):</strong> lead A of the wireframe: four headings in columns (two by two on a phone), then the disclaimer on its own line and « Exile Market / by Sylent » at the bottom right, clear of the back-to-top button. « License GPL » / « Licence GPL », shorter. The source code kept, the patch notes added.</p>
-  <p><strong>To choose:</strong> the headings, the color of the links, Pathweaver with or without its description, a line above the last row. Look at a phone and the French too: « Informations légales » is the longest heading.</p>
+  <p><strong>Decided (owner, 2026-11-29):</strong> lead A of the wireframe: four headings side by side, one under the other on a phone, then the disclaimer and « Exile Market / by Sylent » at the bottom right, clear of the back-to-top button, without a line above them. « License GPL » / « Licence GPL ». The links red, as before; Pathweaver, its name alone. See docs/branding.md.</p>
+  <p><strong>To choose:</strong> the headings, twelve treatments from normal to discovery. X2 shakes under the pointer and D1 types itself once the footer is in sight (« Replay » types it again): until now the motion of the site stays on the first screen. Look at the French and at a phone too.</p>
 </header>
 <div class="site-frame" id="frame"><div class="site" id="site"></div></div>
 <script>
   const VARIANTS = {
     system: { label: "System", options: { computer: "Computer", phone: "Phone" }, fallback: "computer" },
     lang: { label: "Language", options: { en: "English", fr: "Français" }, fallback: "fr" },
-    heading: { label: "Headings", options: { caps: "H1 · Grey capitals", white: "H2 · White title", line: "H3 · Capitals under a line" }, fallback: "caps" },
-    links: { label: "Links", options: { red: "L1 · Red, as today", white: "L2 · White, red under the pointer" }, fallback: "red" },
-    tool: { label: "Pathweaver", options: { note: "P1 · With its description", alone: "P2 · The name alone" }, fallback: "note" },
-    separator: { label: "Last row", options: { none: "S1 · No line", line: "S2 · A line above" }, fallback: "none" },
+    heading: {
+      label: "Headings",
+      options: {
+        n1: "N1 · White capitals", n2: "N2 · Serif italic", n3: "N3 · Numbered",
+        e1: "E1 · Red dash", e2: "E2 · Large, red full stop", e3: "E3 · Red shard",
+        x1: "X1 · Red watermark", x2: "X2 · Chromatic split", x3: "X3 · Red blade",
+        d1: "D1 · Terminal", d2: "D2 · Item tooltip", d3: "D3 · Discord channels",
+      },
+      groups: { Normal: ["n1", "n2", "n3"], High: ["e1", "e2", "e3"], Explosive: ["x1", "x2", "x3"], Discovery: ["d1", "d2", "d3"] },
+      fallback: "n1",
+    },
   };
   const params = new URLSearchParams(location.search);
   const chosen = Object.fromEntries(Object.entries(VARIANTS).map(([key, variant]) =>
@@ -133,7 +193,7 @@
       help: "A problem?", helpLink: "Open a GitHub Issue", helpRest: ", or use the “Report a bug” button of the application.",
       headings: { legal: "Legal", project: "Project", community: "Community", tools: "Other tools" },
       legal: "Legal notice", license: "License GPL", source: "Source code", patchNotes: "Patch notes",
-      discord: "Join us on Discord", pathweaver: "Pathweaver", pathweaverNote: "Build planner",
+      discord: "Join us on Discord", pathweaver: "Pathweaver",
       disclaimer: "This product isn’t affiliated with or endorsed by Grinding Gear Games in any way.",
       author: "by Sylent", newTab: "opens in a new tab", top: "Back to top",
     },
@@ -141,7 +201,7 @@
       help: "Un problème ?", helpLink: "Ouvrez une issue sur GitHub", helpRest: ", ou utilisez le bouton « Signaler un bug » de l’application.",
       headings: { legal: "Informations légales", project: "Projet", community: "Communauté", tools: "Autres outils" },
       legal: "Mentions légales", license: "Licence GPL", source: "Code source", patchNotes: "Notes de version",
-      discord: "Rejoins-nous sur Discord", pathweaver: "Pathweaver", pathweaverNote: "Planificateur de builds",
+      discord: "Rejoins-nous sur Discord", pathweaver: "Pathweaver",
       disclaimer: "Ce produit n’est ni affilié à Grinding Gear Games ni approuvé par ce studio, de quelque manière que ce soit.",
       author: "par Sylent", newTab: "s’ouvre dans un nouvel onglet", top: "Retour en haut",
     },
@@ -149,26 +209,26 @@
 
   const external = (href, inner, text, extra = "") =>
     `<a href="${href}" target="_blank" rel="noopener"${extra}>${inner}<span class="new-tab"> (${text.newTab})</span></a>`;
-  const column = (title, items) =>
-    `<nav class="footer-column" aria-label="${title}"><h2>${title}</h2><ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul></nav>`;
+  // The variants whose headings need the room of four equal columns.
+  const WIDE = ["e2", "x1", "d2"];
+  const column = (title, items, index) =>
+    `<nav class="footer-column" aria-label="${title}" style="--index:${index}"><h2><span class="typed">${chosen.heading === "d3" ? title.toLowerCase().replaceAll(" ", "-") : title}</span></h2><ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul></nav>`;
 
   function render() {
     const text = CONTENT[chosen.lang];
     document.documentElement.lang = chosen.lang;
     const site = document.getElementById("site");
-    for (const key of ["heading", "links", "separator"]) site.dataset[key] = chosen[key];
+    site.dataset.heading = chosen.heading;
+    site.classList.toggle("wide-columns", WIDE.includes(chosen.heading));
     document.getElementById("frame").classList.toggle("is-phone", chosen.system === "phone");
-    const tool = chosen.tool === "note"
-      ? external(PATHWEAVER, `${text.pathweaver}<span class="note">${text.pathweaverNote}</span>`, text)
-      : external(PATHWEAVER, text.pathweaver, text);
     site.innerHTML = `
       <section class="help"><div class="wrap"><p>${text.help}<span><a href="#">${text.helpLink}</a>${text.helpRest}</span></p></div></section>
       <footer class="site-footer"><div class="wrap">
         <div class="footer-columns">
-          ${column(text.headings.legal, [`<a href="#">${text.legal}</a>`, external(`${REPOSITORY}/blob/main/LICENSE`, text.license, text)])}
-          ${column(text.headings.project, [external(REPOSITORY, text.source, text), `<a href="#">${text.patchNotes}</a>`])}
-          ${column(text.headings.community, [external(INVITE, text.discord, text)])}
-          ${column(text.headings.tools, [tool])}
+          ${column(text.headings.legal, [`<a href="#">${text.legal}</a>`, external(`${REPOSITORY}/blob/main/LICENSE`, text.license, text)], 0)}
+          ${column(text.headings.project, [external(REPOSITORY, text.source, text), `<a href="#">${text.patchNotes}</a>`], 1)}
+          ${column(text.headings.community, [external(INVITE, text.discord, text)], 2)}
+          ${column(text.headings.tools, [external(PATHWEAVER, text.pathweaver, text)], 3)}
         </div>
         <div class="footer-end">
           <p>${text.disclaimer}</p>
@@ -178,23 +238,44 @@
       <a class="back-to-top" href="#" aria-label="${text.top}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>`;
   }
 
+  // D1 types its headings once the footer is in sight.
+  let sight;
+  function watchFooter() {
+    sight?.disconnect();
+    const footer = document.querySelector(".site-footer");
+    sight = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      footer.classList.add("is-typing");
+      sight.disconnect();
+    }, { threshold: 0.6 });
+    sight.observe(footer);
+  }
+
   function renderTabs() {
     const button = (key, value, label) =>
       `<button type="button" data-key="${key}" data-value="${value}" aria-pressed="${chosen[key] === value}">${label}</button>`;
-    document.getElementById("tabs").innerHTML = Object.entries(VARIANTS).map(([key, variant]) =>
-      `<div class="group"><span>${variant.label}</span>${Object.entries(variant.options).map(([value, label]) => button(key, value, label)).join("")}</div>`).join("");
+    document.getElementById("tabs").innerHTML = Object.entries(VARIANTS).map(([key, variant]) => {
+      const options = variant.groups
+        ? Object.entries(variant.groups).map(([name, values]) =>
+            `<span class="sub">${name}</span>${values.map((value) => button(key, value, variant.options[value])).join("")}`).join("")
+        : Object.entries(variant.options).map(([value, label]) => button(key, value, label)).join("");
+      return `<div class="group"><span>${variant.label}</span>${options}</div>`;
+    }).join("") + `<div class="group"><button type="button" class="replay" data-replay>↻ Replay</button></div>`;
   }
 
   document.getElementById("tabs").addEventListener("click", (event) => {
+    if (event.target.closest("[data-replay]")) { render(); watchFooter(); return; }
     const button = event.target.closest("button[data-key]");
     if (!button) return;
     chosen[button.dataset.key] = button.dataset.value;
     history.replaceState(null, "", `?${new URLSearchParams(chosen)}`);
     renderTabs();
     render();
+    watchFooter();
   });
   renderTabs();
   render();
+  watchFooter();
 </script>
 </body>
 </html>
