@@ -1,6 +1,6 @@
 // Checks the red fluid of the grids (src/lib/grid-fluid.ts) in the Chromium of Playwright, on
 // every page with a grid of the built site (dist/):
-// - each grid gets its canvas, laid over it;
+// - each grid gets its canvas, laid over it: the layer covers the box of its grid;
 // - a mouse that moves over a grid lights some of its lines, on every grid of the page;
 // - a finger lights nothing;
 // - with reduced motion, no grid gets a canvas.
@@ -15,16 +15,54 @@ const browser = await chromium.launch();
 const errors = [];
 
 /* global document, PointerEvent */
-/** Whether the canvas of a grid of the page has any pixel that isn't transparent. */
+// The same grids as src/lib/grid-fluid.ts (gridHosts), the footer included.
+const hosts = ".grid-zone, .grid-band, .grid-footer";
+
+/** Whether the canvas of the grid `index` of the page has any pixel that isn't transparent. */
 const lit = (page, index) =>
-  page.evaluate((index) => {
-    const canvas = document.querySelectorAll(".grid-fluid canvas")[index];
-    const { data } = canvas
-      .getContext("2d")
-      .getImageData(0, 0, canvas.width, canvas.height);
-    for (let i = 3; i < data.length; i += 4) if (data[i] > 0) return true;
-    return false;
-  }, index);
+  page.evaluate(
+    ([hosts, index]) => {
+      const host = document.querySelectorAll(hosts)[index];
+      const canvas = host.querySelector(":scope > .grid-fluid canvas");
+      const { data } = canvas
+        .getContext("2d")
+        .getImageData(0, 0, canvas.width, canvas.height);
+      for (let i = 3; i < data.length; i += 4) if (data[i] > 0) return true;
+      return false;
+    },
+    [hosts, index],
+  );
+
+/**
+ * The grids whose layer of the fluid doesn't cover their box: a layer placed against another
+ * box (a host that isn't positioned) lights another part of the page.
+ */
+const misplaced = (page) =>
+  page.evaluate((hosts) => {
+    const near = (a, b) => Math.abs(a - b) <= 1;
+    return [...document.querySelectorAll(hosts)].flatMap((host, index) => {
+      const layer = host.querySelector(":scope > .grid-fluid");
+      if (!layer) return [`grid ${index + 1} has no layer`];
+      const grid = host.getBoundingClientRect();
+      const box = layer.getBoundingClientRect();
+      // The layer may run above its grid (--grid-overrun) and end before its bottom (the patch
+      // notes, whose grid fades out), but never beside it, below it or out of it.
+      const covers =
+        near(box.left, grid.left) &&
+        near(box.right, grid.right) &&
+        box.top <= grid.top + 1 &&
+        box.bottom > grid.top &&
+        box.bottom <= grid.bottom + 1;
+      return covers ? [] : [`the layer of grid ${index + 1} doesn't cover it`];
+    });
+  }, hosts);
+
+/** Waits until the canvas of a grid is dark again, so that a sweep lights it on its own. */
+const dark = async (page, index) => {
+  for (let tries = 0; tries < 60 && (await lit(page, index)); tries += 1) {
+    await page.waitForTimeout(100);
+  }
+};
 
 /** Moves a pointer across the middle of a grid, in sight. */
 const sweep = async (page, grid, move) => {
@@ -44,8 +82,7 @@ for (const path of [...urls.pages, "/404.html"]) {
     viewport: { width: 1440, height: 900 },
   });
   await page.goto(server.origin + path);
-  // The same grids as src/lib/grid-fluid.ts (gridHosts), the footer included.
-  const grids = page.locator(".grid-zone, .grid-band, .grid-footer");
+  const grids = page.locator(hosts);
   const count = await grids.count();
   if (count === 0) {
     await page.close();
@@ -55,6 +92,7 @@ for (const path of [...urls.pages, "/404.html"]) {
   if (layers !== count) {
     errors.push(`${path}: ${count} grids and ${layers} canvases of the fluid`);
   }
+  for (const error of await misplaced(page)) errors.push(`${path}: ${error}`);
 
   // A finger first, on the first grid, while nothing is lit yet.
   await sweep(page, grids.first(), (x, y) =>
@@ -74,6 +112,8 @@ for (const path of [...urls.pages, "/404.html"]) {
   if (await lit(page, 0)) errors.push(`${path}: a finger lights the grid`);
 
   for (let index = 0; index < count; index += 1) {
+    await grids.nth(index).scrollIntoViewIfNeeded();
+    await dark(page, index);
     await sweep(page, grids.nth(index), (x, y) => page.mouse.move(x, y));
     if (!(await lit(page, index))) {
       errors.push(`${path}: the mouse lights no line of grid ${index + 1}`);

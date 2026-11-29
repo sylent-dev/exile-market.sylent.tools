@@ -14,10 +14,11 @@ import { serveDist } from "./serve-dist.mjs";
 
 const [dist = "dist"] = process.argv.slice(2);
 
-// The narrowest screen still met, the narrowest common Android one and a wider one; then a small
-// and a large computer screen.
+// The narrowest screen still met, the narrowest common Android one and a wider one; then a tablet
+// or a narrow window (where the four columns of the footer once ran past the screen in French),
+// and a small and a large computer screen.
 const phones = [320, 360, 412];
-const desktops = [1024, 1440];
+const desktops = [768, 900, 1024, 1440];
 
 // The phones call themselves an iPhone, as a real phone tells the page what it is: the download
 // area shows a phone its own sentence instead of the buttons (download-area.astro). A phone

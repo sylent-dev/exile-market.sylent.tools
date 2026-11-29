@@ -1,7 +1,8 @@
 ---
 // The footer of every page (docs/branding.md, Footer by category): four headings with their links,
-// side by side on a computer and one under the other on a phone, then the disclaimer asked by the
-// developer documentation of Grinding Gear Games, and the name and the author at the bottom right.
+// side by side on a computer, two by two on a tablet and one under the other on a phone, then the
+// disclaimer asked by the developer documentation of Grinding Gear Games, and the name and the
+// author at the bottom right.
 // The red fluid runs on its grid as on the others (.grid-footer, src/lib/grid-fluid.ts). The
 // not-found page, which holds both languages and has no twin, keeps only the name and the author.
 import { discordInvite, pathweaver, repository } from "../lib/application";
@@ -118,6 +119,14 @@ const { headings } = texts.footer;
     margin-bottom: var(--space-12);
   }
 
+  /* Two by two on a tablet, where the four columns would run past the screen in French; one
+     under the other on a phone (owner, 2026-11-29). */
+  @container (width <= 960px) {
+    .footer-columns {
+      grid-template-columns: repeat(2, max-content);
+    }
+  }
+
   @container (width <= 720px) {
     .footer-columns {
       grid-template-columns: 1fr;
@@ -131,15 +140,10 @@ const { headings } = texts.footer;
     position: relative;
     isolation: isolate;
     display: inline-block;
-    margin: 0;
-    padding: 6px 18px 6px 10px;
-    color: var(--color-text);
-    font-family: var(--font-title);
-    font-size: 12px;
-    font-weight: var(--weight-title);
-    letter-spacing: 0.1em;
-    line-height: 1.2;
-    text-transform: uppercase;
+    padding: var(--blade-padding);
+    font-size: var(--size-small);
+    letter-spacing: var(--tracking-blade);
+    line-height: var(--line-blade);
     white-space: nowrap;
   }
 
@@ -156,7 +160,9 @@ const { headings } = texts.footer;
     clip-path: polygon(0 0, 100% 0, calc(100% - var(--blade-cut)) 100%, 0 100%);
   }
 
-  /* The outline: the blade, less the same blade 1 px inside it. */
+  /* The outline: the blade, less the same blade 1 px inside it. On the slanted side, 1 px across
+     the line moves it 1.07 px to the left, plus the slant itself over the first and the last pixel
+     of the height: 1.4 px at the top, 0.7 px at the bottom, so that the line keeps one width. */
   h2::after {
     z-index: -2;
     background: var(--color-blade-outline);
@@ -170,7 +176,7 @@ const { headings } = texts.footer;
       0 0,
       1px 1px,
       1px calc(100% - 1px),
-      calc(100% - var(--blade-cut) - 1.4px) calc(100% - 1px),
+      calc(100% - var(--blade-cut) - 0.7px) calc(100% - 1px),
       calc(100% - 1.4px) 1px,
       1px 1px
     );

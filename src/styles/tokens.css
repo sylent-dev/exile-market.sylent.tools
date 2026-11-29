@@ -144,6 +144,9 @@
   );
   --blade-cut: 10px;
   --blade-offset: 5px;
+  --blade-padding: 6px 18px 6px 10px;
+  --tracking-blade: 0.1em;
+  --line-blade: 1.2;
   --height-button: 46px;
   --grid-veil: #0a0a0af0;
   --opacity-burst-on-phone: 0.42;
