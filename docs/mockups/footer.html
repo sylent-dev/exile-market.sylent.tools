@@ -129,7 +129,7 @@
   /* B1 · Shadow: the same blade behind, in full red, 4 px right and down. */
   [data-depth="b1"] .blades i:nth-child(2) { z-index: 3; display: block; transform: translate(4px, 4px); }
   /* B2 · Outline: behind, only the outline of the blade, 5 px right and down. */
-  [data-depth="b2"] .blades i:nth-child(2) { z-index: 3; display: block; transform: translate(5px, 5px); clip-path: polygon(evenodd, 0 0, 100% 0, calc(100% - 10px) 100%, 0 100%, 0 0, 1px 1px, 1px calc(100% - 1px), calc(100% - 11.4px) calc(100% - 1px), calc(100% - 1.4px) 1px, 1px 1px); }
+  [data-depth="b2"] .blades i:nth-child(2) { z-index: 3; display: block; opacity: var(--outline-opacity, 100%); transform: translate(5px, 5px); clip-path: polygon(evenodd, 0 0, 100% 0, calc(100% - 10px) 100%, 0 100%, 0 0, 1px 1px, 1px calc(100% - 1px), calc(100% - 11.4px) calc(100% - 1px), calc(100% - 1.4px) 1px, 1px 1px); }
   /* B3 · Stack: three blades stepping back, fading. */
   [data-depth="b3"] .blades i:nth-child(n + 2) { display: block; }
   [data-depth="b3"] .blades i:nth-child(2) { z-index: 3; transform: translate(3px, 3px); opacity: 0.75; }
@@ -222,6 +222,8 @@
     [key, params.get(key) in variant.options ? params.get(key) : variant.fallback]));
   // X3: the opacity of the red blade, in percent (?blade=).
   chosen.blade = Math.min(100, Math.max(0, Number(params.get("blade") ?? 30) || 0));
+  // B2: the opacity of the outline behind, in percent (?outline=).
+  chosen.outline = Math.min(100, Math.max(0, Number(params.get("outline") ?? 100) || 0));
 
   const INVITE = "https://discord.gg/nYRxbNankS";
   const REPOSITORY = "https://github.com/sylent-dev/rust-exile-market";
@@ -261,6 +263,7 @@
     site.dataset.depth = chosen.depth;
     site.dataset.front = chosen.front;
     site.style.setProperty("--blade-opacity", `${chosen.blade}%`);
+    site.style.setProperty("--outline-opacity", `${chosen.outline}%`);
     site.classList.toggle("wide-columns", WIDE.includes(chosen.heading));
     document.getElementById("frame").classList.toggle("is-phone", chosen.system === "phone");
     site.innerHTML = `
@@ -293,6 +296,9 @@
     sight.observe(footer);
   }
 
+  const slider = (label, key) =>
+    `<div class="group"><span>${label}</span><label><input type="range" min="0" max="100" step="5" value="${chosen[key]}" data-slider="${key}"><output>${chosen[key]} %</output></label></div>`;
+
   function renderTabs() {
     const button = (key, value, label) =>
       `<button type="button" data-key="${key}" data-value="${value}" aria-pressed="${chosen[key] === value}">${label}</button>`;
@@ -303,7 +309,8 @@
         : Object.entries(variant.options).map(([value, label]) => button(key, value, label)).join("");
       return `<div class="group"><span>${variant.label}</span>${options}</div>`;
     }).join("") + `<div class="group"><button type="button" class="replay" data-replay>↻ Replay</button></div>`
-      + (chosen.heading === "x3" ? `<div class="group"><span>Blade opacity</span><label><input type="range" min="0" max="100" step="5" value="${chosen.blade}" data-blade><output>${chosen.blade} %</output></label></div>` : "");
+      + (chosen.heading === "x3" ? slider("Blade opacity", "blade") : "")
+      + (chosen.heading === "x3" && chosen.depth === "b2" ? slider("Outline opacity", "outline") : "");
   }
 
   document.getElementById("tabs").addEventListener("click", (event) => {
@@ -317,10 +324,11 @@
     watchFooter();
   });
   document.getElementById("tabs").addEventListener("input", (event) => {
-    if (!event.target.matches("[data-blade]")) return;
-    chosen.blade = Number(event.target.value);
-    event.target.nextElementSibling.textContent = `${chosen.blade} %`;
-    document.getElementById("site").style.setProperty("--blade-opacity", `${chosen.blade}%`);
+    const key = event.target.dataset.slider;
+    if (!key) return;
+    chosen[key] = Number(event.target.value);
+    event.target.nextElementSibling.textContent = `${chosen[key]} %`;
+    document.getElementById("site").style.setProperty(`--${key}-opacity`, `${chosen[key]}%`);
     history.replaceState(null, "", `?${new URLSearchParams(chosen)}`);
   });
   renderTabs();
