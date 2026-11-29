@@ -69,7 +69,6 @@ Done in the application's repository, before its tag, and not by a pull request 
 - Step 17b of its roadmap still says a VPS with Coolify: the page is on GitHub Pages.
 - Its specifications say the owner has no Windows: the owner now tests on a Windows laptop.
 - Its specifications and `release.yml` still count macOS among the systems, while the page offers no macOS download (owner, 2026-11-06): keep the macOS archives on the release page, untested, or remove them.
-- The license at the root in a file named `LICENSE` (step 17d, `GPL-3.0-or-later`): the footer of the page links to `blob/main/LICENSE`, which answers 404 as long as the repository has `LICENSE-APACHE` and `LICENSE-MIT`.
 - `v0.1.0` published as a normal release, never a pre-release, since `releases/latest` skips them: confirmed by the owner on 2026-11-13.
 - Its README (step 17d) states the risk for the account with the same words as the page (`specs.md`, The risk for your account), and the audit (step 17e) reads Ctrl + D against the macro rules of the developer documentation.
 - The patch notes of the site (step 5h of this page), one note per version and language in `docs/patch-notes/en/` and `docs/patch-notes/fr/`: done by its pull request 260, merged on 2026-11-19, with the notes of v0.1.0 to v0.2.0; a new note at each release.
