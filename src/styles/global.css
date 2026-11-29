@@ -132,9 +132,11 @@ a:hover {
 }
 
 /* The grid: grey lines in ::before, and the red fluid that runs along them under a mouse in a
-   canvas laid over them, under the same mask (.grid-fluid, src/lib/grid-fluid.ts). */
+   canvas laid over them, under the same mask (.grid-fluid, src/lib/grid-fluid.ts). The footer
+   draws its own lines (site-footer.astro), but holds its fluid the same way. */
 .grid-zone,
-.grid-band {
+.grid-band,
+.grid-footer {
   position: relative;
   isolation: isolate;
 }

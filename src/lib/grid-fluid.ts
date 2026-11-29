@@ -1,10 +1,11 @@
 // The red fluid of the grids, after src/scripts/grid-fluid.ts of sylent.art, the owner's other site
 // (docs/branding.md, Motion), in --color-accent. Under a mouse, a fluid runs along the lines of
-// every grid of the page (.grid-zone, .grid-band): each crossing holds some energy, the pointer
-// pours energy into the crossings around it as it moves, more as it moves faster, the energy
-// spreads to the neighbor crossings and fades out in about a second, and each line glows with the
-// energy of its two ends. The fluid is drawn in a canvas laid over the grey grid of the host, under
-// the same mask (.grid-fluid, src/styles/global.css). A mouse only, as on sylent.art: the fluid
+// every grid of the page (.grid-zone, .grid-band, .grid-footer): each crossing holds some energy,
+// the pointer pours energy into the crossings around it as it moves, more as it moves faster, the
+// energy spreads to the neighbor crossings and fades out in about a second, and each line glows
+// with the energy of its two ends. The fluid is drawn in a canvas laid over the grey grid of the
+// host, under the same mask (.grid-fluid, src/styles/global.css; none on the footer, whose grid is
+// whole). A mouse only, as on sylent.art: the fluid
 // follows a pointer that hovers, which a finger or a pen doesn't; never with reduced motion, and
 // not under an open lightbox, whose veil hides the grid.
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -190,16 +191,21 @@ function gridFluid(host: HTMLElement, cell: number, color: string) {
   }
 }
 
-/** Lays the fluid over every grid of the page, unless the visitor asked to reduce motion. */
+/** The grids of the page: the first screens, the bands and the footer. */
+const gridHosts = ".grid-zone, .grid-band, .grid-footer";
+
+/** Lays the fluid over every grid of the page, unless the visitor asked to reduce motion. Each
+ * grid reads its own cell (--grid-step), since the footer has larger ones. */
 export const startGridFluid = () => {
   if (reducedMotion.matches) return;
-  const styles = getComputedStyle(document.documentElement);
-  const cell = parseFloat(styles.getPropertyValue("--grid-step"));
-  const color = styles.getPropertyValue("--color-accent").trim();
-  if (!(cell > 0) || !/^#[0-9a-f]{6}$/i.test(color)) return;
-  for (const host of document.querySelectorAll<HTMLElement>(
-    ".grid-zone, .grid-band",
-  )) {
-    gridFluid(host, cell, color);
+  const color = getComputedStyle(document.documentElement)
+    .getPropertyValue("--color-accent")
+    .trim();
+  if (!/^#[0-9a-f]{6}$/i.test(color)) return;
+  for (const host of document.querySelectorAll<HTMLElement>(gridHosts)) {
+    const cell = parseFloat(
+      getComputedStyle(host).getPropertyValue("--grid-step"),
+    );
+    if (cell > 0) gridFluid(host, cell, color);
   }
 };

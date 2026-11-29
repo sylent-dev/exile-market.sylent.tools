@@ -126,6 +126,27 @@
     linear-gradient(#ffffff0d 1px, transparent 1px),
     linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
   --grid-step: 32px;
+
+  /* The grid of the footer, with larger cells. */
+  --grid-step-footer: 40px;
+
+  /* The headings of the footer: a blade of deep red, solid, its corner cut, and its outline behind
+     (docs/branding.md, Footer by category). */
+  --color-blade: color-mix(
+    in srgb,
+    var(--color-accent-deep) 80%,
+    var(--color-background)
+  );
+  --color-blade-outline: color-mix(
+    in srgb,
+    var(--color-accent-deep) 35%,
+    transparent
+  );
+  --blade-cut: 10px;
+  --blade-offset: 5px;
+  --blade-padding: 6px 18px 6px 10px;
+  --tracking-blade: 0.1em;
+  --line-blade: 1.2;
   --height-button: 46px;
   --grid-veil: #0a0a0af0;
   --opacity-burst-on-phone: 0.42;

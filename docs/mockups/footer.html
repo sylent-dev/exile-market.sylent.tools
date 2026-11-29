@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock-up · Footer by category</title>
+<!--
+  Mock-up of step 5k (html-mockups skill): the footer by category, lead A of
+  the wireframe (owner, 2026-11-29; in the Git history): four headings in columns, then the
+  disclaimer on its own line and the name at the bottom right, clear of the back-to-top button.
+  The end of the help block, the footer and the button copy the styles of
+  src/components/site-footer.astro, back-to-top.astro and src/styles/tokens.css. The tabs show a
+  phone and both languages (?system=phone&lang=fr), and one group per open decision.
+
+  Served from the repository root, without cache:
+    python3 docs/mockups/serve.py 8770
+  then open http://127.0.0.1:8770/docs/mockups/footer.html
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,500&display=block" rel="stylesheet">
+<style>
+  /* The page around the site: neutral, so that it doesn't compete with it. */
+  body { margin: 0; background: #2a2d31; }
+  .page-tabs { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px; background: #1b1d20; border-bottom: 1px solid #3a3f45; font: 14px/1.4 system-ui, sans-serif; }
+  .page-tabs .group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .page-tabs .group > span { margin-right: 4px; color: #adb5bd; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .page-tabs button { padding: 4px 10px; border: 1px solid #3a3f45; border-radius: 4px; background: #24272b; color: #dee2e6; font: inherit; cursor: pointer; }
+  .page-tabs button[aria-pressed="true"] { background: #e9ecef; color: #1b1d20; border-color: #e9ecef; }
+  .page-header { padding: 18px 16px; color: #e9ecef; font: 14px/1.5 system-ui, sans-serif; }
+  .page-header h1 { margin: 0 0 6px; font-size: 20px; }
+  .page-header p { margin: 0 0 6px; max-width: 860px; color: #adb5bd; }
+  .page-header strong { color: #e9ecef; }
+  .site-frame { margin: 0 auto 40px; }
+  .site-frame.is-phone { width: 390px; }
+
+  /* The tokens of the site (src/styles/tokens.css) that the end of the page and the footer use. */
+  :root {
+    --font-text: "Manrope", sans-serif; --font-title: "Manrope", sans-serif; --font-subtitle: "Cormorant Garamond", serif;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+    --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-20: 80px;
+    --weight-text: 400; --weight-title: 800; --tracking-title: -0.045em;
+    --size-display: clamp(34px, 3.8vw, 54px); --size-subtitle: 19px;
+    --size-brand: 17px; --size-body: 16px; --size-label: 14px; --size-link-small: 13px; --line-body: 1.55; --line-title: 1.15;
+    --color-background: #0a0a0a; --color-band: #0d0d0d; --color-surface: #1a1a1a; --color-border: #262626;
+    --color-text: #ffffff; --color-text-weak: #a3a3a3; --color-text-faint: #858585; --color-focus: #ffffff;
+    --color-button-line: #404040; --color-accent-deep: #a80f18; --color-accent: #e5383b;
+    --color-control: #0a0a0ab3; --color-control-hover: #0a0a0af2;
+    --width-content: 1120px; --size-top-button: 48px; --gutter: var(--space-5);
+    --band-padding: var(--space-20);
+    /* New: the blade of the footer headings. */
+    --color-blade: color-mix(in srgb, var(--color-accent-deep) 80%, var(--color-background));
+    --color-blade-outline: color-mix(in srgb, var(--color-accent-deep) 35%, transparent);
+    --blade-cut: 10px; --blade-offset: 5px;
+    --grid-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+  }
+
+  /* The base styles of src/styles/global.css; the frame stands for the screen. */
+  .site { position: relative; container: site / inline-size; color-scheme: dark; overflow: hidden; background: var(--color-background); color: var(--color-text); font: var(--weight-text) var(--size-body) / var(--line-body) var(--font-text); -webkit-font-smoothing: antialiased; }
+  .site *, .site *::before, .site *::after { box-sizing: border-box; }
+  .site p, .site ul, .site h2 { margin: 0; padding: 0; }
+  .site ul { list-style: none; }
+  .site :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  .wrap { width: min(100% - 2 * var(--gutter), var(--width-content)); margin-inline: auto; }
+  @container site (width <= 720px) { .site { --band-padding: var(--space-12); } }
+
+  /* The end of the help block, so that the footer reads in place. */
+  .help { padding-block: var(--band-padding); background: var(--color-band); }
+  .help p { font: var(--weight-title) var(--size-display) / var(--line-title) var(--font-title); letter-spacing: var(--tracking-title); color: var(--color-accent); }
+  .help span { display: block; margin-top: var(--space-2); color: var(--color-text-faint); font: var(--weight-text) var(--size-subtitle) / 1.4 var(--font-text); letter-spacing: 0; }
+  .help a { color: var(--color-text); font-weight: 700; text-decoration: none; }
+
+  /* ———— The footer. ———— */
+  .site-footer { position: relative; isolation: isolate; container-type: inline-size; padding-block: var(--space-10) var(--space-8); background-image: var(--grid-image); background-size: 40px 40px; color: var(--color-text-weak); font-size: var(--size-label); }
+
+  /* The red fluid of the grids (src/lib/grid-fluid.ts, script below), on the grid of the footer,
+     whose cells are 40 px: a canvas laid over the grey lines, under the content. */
+  .grid-fluid { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+  .grid-fluid canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* The four headings, side by side on a computer, one under the other on a phone (owner,
+     2026-11-29). */
+  .footer-columns { display: grid; grid-template-columns: repeat(4, max-content); gap: var(--space-8) var(--space-20); }
+  @container (width <= 720px) { .footer-columns { grid-template-columns: 1fr; } }
+  .footer-column ul { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+  .site-footer a { color: var(--color-accent); text-decoration: none; }
+  .site-footer a:hover { color: var(--color-text); }
+
+  /* The headings (owner, 2026-11-29): white capitals on a blade of deep red, its corner cut, with
+     the outline of the same blade 5 px behind, right and down. The blade mixes the red with the
+     background, so that it hides the outline where they overlap. */
+  .footer-column h2 { position: relative; isolation: isolate; display: inline-block; padding: 6px 18px 6px 10px; color: var(--color-text); font: 800 12px / 1.2 var(--font-title); letter-spacing: 0.1em; text-transform: uppercase; }
+  .footer-column h2::before, .footer-column h2::after { content: ""; position: absolute; inset: 0; }
+  .footer-column h2::before { z-index: -1; background: var(--color-blade); clip-path: polygon(0 0, 100% 0, calc(100% - var(--blade-cut)) 100%, 0 100%); }
+  .footer-column h2::after { z-index: -2; background: var(--color-blade-outline); transform: translate(var(--blade-offset), var(--blade-offset)); clip-path: polygon(evenodd, 0 0, 100% 0, calc(100% - var(--blade-cut)) 100%, 0 100%, 0 0, 1px 1px, 1px calc(100% - 1px), calc(100% - var(--blade-cut) - 1.4px) calc(100% - 1px), calc(100% - 1.4px) 1px, 1px 1px); }
+
+  /* The last row: the disclaimer on the left, the name on the right. */
+  .footer-end { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4) var(--space-8); margin-top: var(--space-12); }
+
+  /* The name at the size of the header, at the bottom right, clear of the back-to-top button
+     (same rule as site-footer.astro). */
+  .site-footer .footer-brand { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; margin: 0 max(0px, calc(var(--size-top-button) + var(--space-5) + var(--space-4) - var(--gutter) - (100cqw - min(100cqw, var(--width-content) + 2 * var(--gutter))) / 2)) 0 auto; color: var(--color-text); font: 800 var(--size-brand) / 1.2 var(--font-title); letter-spacing: -0.02em; text-transform: uppercase; }
+  .site-footer .footer-by { color: var(--color-text-weak); font: var(--weight-text) var(--size-label) / 1.4 var(--font-text); letter-spacing: 0; text-transform: none; }
+  .site-footer .footer-by:hover { color: var(--color-text); }
+
+  .new-tab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* The back-to-top button, where it stands once the page is scrolled to its end. */
+  .back-to-top { position: absolute; right: var(--space-5); bottom: var(--space-5); display: grid; place-items: center; width: var(--size-top-button); height: var(--size-top-button); border: 1px solid var(--color-button-line); background: var(--color-control); color: var(--color-text-weak); opacity: 0.6; }
+  .back-to-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+</style>
+</head>
+<body>
+<nav class="page-tabs" id="tabs" aria-label="Variants"></nav>
+<header class="page-header">
+  <h1>Step 5k · The footer by category</h1>
+  <p><strong>Decided (owner, 2026-11-29):</strong> lead A of the wireframe: four headings side by side, one under the other on a phone, then the disclaimer and « Exile Market / by Sylent » at the bottom right, clear of the back-to-top button, without a line above them. « License GPL » / « Licence GPL ». The links red, as before; Pathweaver, its name alone. See docs/branding.md.</p>
+  <p><strong>Grid (owner, 2026-11-29):</strong> the red fluid of the other grids of the site runs along the lines of the footer under a mouse, on its cells of 40 px; never with reduced motion.</p>
+  <p><strong>Headings (owner, 2026-11-29):</strong> « X3 · Red blade » with « B2 · Outline »: white capitals on a blade of deep red, its corner cut, solid, at 80 % of the red; behind it, 5 px right and down, the outline of the same blade at 35 %. The other treatments are in docs/branding.md, Set aside.</p>
+</header>
+<div class="site-frame" id="frame"><div class="site" id="site"></div></div>
+<script>
+  const VARIANTS = {
+    system: { label: "System", options: { computer: "Computer", phone: "Phone" }, fallback: "computer" },
+    lang: { label: "Language", options: { en: "English", fr: "Français" }, fallback: "fr" },
+  };
+  const params = new URLSearchParams(location.search);
+  const chosen = Object.fromEntries(Object.entries(VARIANTS).map(([key, variant]) =>
+    [key, params.get(key) in variant.options ? params.get(key) : variant.fallback]));
+
+  const INVITE = "https://discord.gg/nYRxbNankS";
+  const REPOSITORY = "https://github.com/sylent-dev/rust-exile-market";
+  const PATHWEAVER = "https://pathweaver.sylent.tools";
+  // The texts of src/i18n/<lang>.json and src/content/<lang>/home.json, and the new ones.
+  const CONTENT = {
+    en: {
+      help: "A problem?", helpLink: "Open a GitHub Issue", helpRest: ", or use the “Report a bug” button of the application.",
+      headings: { legal: "Legal", project: "Project", community: "Community", tools: "Other tools" },
+      legal: "Legal notice", license: "License GPL", source: "Source code", patchNotes: "Patch notes",
+      discord: "Join us on Discord", pathweaver: "Pathweaver",
+      disclaimer: "This product isn’t affiliated with or endorsed by Grinding Gear Games in any way.",
+      author: "by Sylent", newTab: "opens in a new tab", top: "Back to top",
+    },
+    fr: {
+      help: "Un problème ?", helpLink: "Ouvrez une issue sur GitHub", helpRest: ", ou utilisez le bouton « Signaler un bug » de l’application.",
+      headings: { legal: "Informations légales", project: "Projet", community: "Communauté", tools: "Autres outils" },
+      legal: "Mentions légales", license: "Licence GPL", source: "Code source", patchNotes: "Notes de version",
+      discord: "Rejoins-nous sur Discord", pathweaver: "Pathweaver",
+      disclaimer: "Ce produit n’est ni affilié à Grinding Gear Games ni approuvé par ce studio, de quelque manière que ce soit.",
+      author: "par Sylent", newTab: "s’ouvre dans un nouvel onglet", top: "Retour en haut",
+    },
+  };
+
+  const external = (href, inner, text, extra = "") =>
+    `<a href="${href}" target="_blank" rel="noopener"${extra}>${inner}<span class="new-tab"> (${text.newTab})</span></a>`;
+  const column = (title, items) =>
+    `<nav class="footer-column" aria-label="${title}"><h2>${title}</h2><ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul></nav>`;
+
+  function render() {
+    const text = CONTENT[chosen.lang];
+    document.documentElement.lang = chosen.lang;
+    const site = document.getElementById("site");
+    document.getElementById("frame").classList.toggle("is-phone", chosen.system === "phone");
+    site.innerHTML = `
+      <section class="help"><div class="wrap"><p>${text.help}<span><a href="#">${text.helpLink}</a>${text.helpRest}</span></p></div></section>
+      <footer class="site-footer"><div class="wrap">
+        <div class="footer-columns">
+          ${column(text.headings.legal, [`<a href="#">${text.legal}</a>`, external(`${REPOSITORY}/blob/main/LICENSE`, text.license, text)])}
+          ${column(text.headings.project, [external(REPOSITORY, text.source, text), `<a href="#">${text.patchNotes}</a>`])}
+          ${column(text.headings.community, [external(INVITE, text.discord, text)])}
+          ${column(text.headings.tools, [external(PATHWEAVER, text.pathweaver, text)])}
+        </div>
+        <div class="footer-end">
+          <p>${text.disclaimer}</p>
+          <p class="footer-brand">Exile Market ${external("https://sylent.art", text.author, text, ' class="footer-by"')}</p>
+        </div>
+      </div></footer>
+      <a class="back-to-top" href="#" aria-label="${text.top}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>`;
+  }
+
+  // The red fluid of the grids, copied from src/lib/grid-fluid.ts (types removed).
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function gridFluid(host, cell, color) {
+      const layer = document.createElement("div");
+      layer.className = "grid-fluid";
+      layer.setAttribute("aria-hidden", "true");
+      const canvas = document.createElement("canvas");
+      layer.append(canvas);
+      host.prepend(layer);
+      const context = canvas.getContext("2d");
+      if (!context)
+          return;
+      const [red, green, blue] = [1, 3, 5].map((index) => parseInt(color.slice(index, index + 2), 16));
+      let columns = 0;
+      let rows = 0;
+      let energy = new Float32Array(0);
+      let next = new Float32Array(0);
+      let width = 0;
+      let height = 0;
+      let running = false;
+      let seen = false;
+      let pointer = null;
+      function resize() {
+          const ratio = Math.min(devicePixelRatio, 2);
+          width = canvas.clientWidth;
+          height = canvas.clientHeight;
+          canvas.width = Math.round(width * ratio);
+          canvas.height = Math.round(height * ratio);
+          context.setTransform(ratio, 0, 0, ratio, 0, 0);
+          columns = Math.ceil(width / cell) + 1;
+          rows = Math.ceil(height / cell) + 1;
+          energy = new Float32Array(columns * rows);
+          next = new Float32Array(columns * rows);
+      }
+      new ResizeObserver(resize).observe(canvas);
+      new IntersectionObserver(([entry]) => {
+          seen = entry?.isIntersecting ?? false;
+      }).observe(canvas);
+      // Pour energy into the crossings within 1.6 cells of the pointer, more as it moves faster. The
+      // pointer is followed over the whole page, since the canvas lies under the content of the host.
+      addEventListener("pointermove", (event) => {
+          const overDialog = event.target instanceof Element && event.target.closest("dialog[open]");
+          if (event.pointerType !== "mouse" || reducedMotion.matches || overDialog) {
+              pointer = null;
+              return;
+          }
+          const box = canvas.getBoundingClientRect();
+          const x = event.clientX - box.left;
+          const y = event.clientY - box.top;
+          if (x < 0 || y < 0 || x > box.width || y > box.height) {
+              pointer = null;
+              return;
+          }
+          const moved = pointer ? Math.hypot(x - pointer.x, y - pointer.y) : 0;
+          pointer = { x, y };
+          const amount = Math.min(0.9, 0.12 + moved / 60);
+          const reach = cell * 1.6;
+          const lastRow = Math.min(rows - 1, Math.ceil((y + reach) / cell));
+          const lastColumn = Math.min(columns - 1, Math.ceil((x + reach) / cell));
+          for (let row = Math.max(0, Math.floor((y - reach) / cell)); row <= lastRow; row++) {
+              for (let column = Math.max(0, Math.floor((x - reach) / cell)); column <= lastColumn; column++) {
+                  const distance = Math.hypot(column * cell - x, row * cell - y);
+                  if (distance < reach) {
+                      const index = row * columns + column;
+                      energy[index] = Math.min(1, energy[index] + amount * (1 - distance / reach));
+                  }
+              }
+          }
+          if (!running) {
+              running = true;
+              requestAnimationFrame(step);
+          }
+      });
+      document.documentElement.addEventListener("pointerleave", () => {
+          pointer = null;
+      });
+      function line(x1, y1, x2, y2, a, b) {
+          if (a + b < 0.02)
+              return;
+          const gradient = context.createLinearGradient(x1, y1, x2, y2);
+          gradient.addColorStop(0, `rgb(${red} ${green} ${blue} / ${Math.min(1, a * 1.3)})`);
+          gradient.addColorStop(1, `rgb(${red} ${green} ${blue} / ${Math.min(1, b * 1.3)})`);
+          context.strokeStyle = gradient;
+          context.beginPath();
+          context.moveTo(x1, y1);
+          context.lineTo(x2, y2);
+          context.stroke();
+      }
+      function step() {
+          // Spread: each crossing moves toward the mean of its neighbors, then fades a little.
+          let total = 0;
+          for (let row = 0; row < rows; row++) {
+              for (let column = 0; column < columns; column++) {
+                  const index = row * columns + column;
+                  const here = energy[index];
+                  let sum = 0;
+                  let count = 0;
+                  if (column > 0) {
+                      sum += energy[index - 1];
+                      count++;
+                  }
+                  if (column < columns - 1) {
+                      sum += energy[index + 1];
+                      count++;
+                  }
+                  if (row > 0) {
+                      sum += energy[index - columns];
+                      count++;
+                  }
+                  if (row < rows - 1) {
+                      sum += energy[index + columns];
+                      count++;
+                  }
+                  const value = (here + (sum / count - here) * 0.42) * 0.968;
+                  next[index] = value < 0.004 ? 0 : value;
+                  total += next[index];
+              }
+          }
+          [energy, next] = [next, energy];
+          if (seen) {
+              context.clearRect(0, 0, width, height);
+              // A soft wide stroke for the glow, then the thin line itself, on the line of the grey grid.
+              for (const [lineWidth, alpha] of [
+                  [4, 0.22],
+                  [1, 1],
+              ]) {
+                  context.lineWidth = lineWidth;
+                  context.globalAlpha = alpha;
+                  for (let row = 0; row < rows; row++) {
+                      for (let column = 0; column < columns; column++) {
+                          const index = row * columns + column;
+                          const x = column * cell + 0.5;
+                          const y = row * cell + 0.5;
+                          if (column < columns - 1) {
+                              line(x, y, x + cell, y, energy[index], energy[index + 1]);
+                          }
+                          if (row < rows - 1) {
+                              line(x, y, x, y + cell, energy[index], energy[index + columns]);
+                          }
+                      }
+                  }
+              }
+              context.globalAlpha = 1;
+          }
+          // Stop once the fluid is gone: energy only comes with pointermove, which starts the loop again.
+          if (total > 0.01)
+              requestAnimationFrame(step);
+          else {
+              running = false;
+              context.clearRect(0, 0, width, height);
+          }
+      }
+  }
+  /** Lays the fluid over every grid of the page, unless the visitor asked to reduce motion. */
+
+  // On the footer, with its own cell of 40 px; never with reduced motion.
+  const startFooterFluid = () => {
+    if (reducedMotion.matches) return;
+    gridFluid(document.querySelector(".site-footer"), 40, "#e5383b");
+  };
+
+  function renderTabs() {
+    const button = (key, value, label) =>
+      `<button type="button" data-key="${key}" data-value="${value}" aria-pressed="${chosen[key] === value}">${label}</button>`;
+    document.getElementById("tabs").innerHTML = Object.entries(VARIANTS).map(([key, variant]) =>
+      `<div class="group"><span>${variant.label}</span>${Object.entries(variant.options).map(([value, label]) => button(key, value, label)).join("")}</div>`).join("");
+  }
+
+  document.getElementById("tabs").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-key]");
+    if (!button) return;
+    chosen[button.dataset.key] = button.dataset.value;
+    history.replaceState(null, "", `?${new URLSearchParams(chosen)}`);
+    renderTabs();
+    render();
+    startFooterFluid();
+  });
+  renderTabs();
+  render();
+  startFooterFluid();
+</script>
+</body>
+</html>
