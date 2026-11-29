@@ -44,7 +44,8 @@ for (const path of [...urls.pages, "/404.html"]) {
     viewport: { width: 1440, height: 900 },
   });
   await page.goto(server.origin + path);
-  const grids = page.locator(".grid-zone, .grid-band");
+  // The same grids as src/lib/grid-fluid.ts (gridHosts), the footer included.
+  const grids = page.locator(".grid-zone, .grid-band, .grid-footer");
   const count = await grids.count();
   if (count === 0) {
     await page.close();

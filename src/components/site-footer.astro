@@ -1,9 +1,10 @@
 ---
-// The footer of every page: the legal notice, the source code, its license, the Discord server
-// (as plain text, like the other links: the logo stays by the downloads), and the disclaimer
-// asked by the developer documentation of Grinding Gear Games, then the name and the author. The
+// The footer of every page (docs/branding.md, Footer by category): four headings with their links,
+// side by side on a computer and one under the other on a phone, then the disclaimer asked by the
+// developer documentation of Grinding Gear Games, and the name and the author at the bottom right.
+// The red fluid runs on its grid as on the others (.grid-footer, src/lib/grid-fluid.ts). The
 // not-found page, which holds both languages and has no twin, keeps only the name and the author.
-import { discordInvite, repository } from "../lib/application";
+import { discordInvite, pathweaver, repository } from "../lib/application";
 import { type Lang, type PageId, routes, ui } from "../lib/i18n";
 import ExternalLink from "./external-link.astro";
 import { href } from "../lib/url";
@@ -15,75 +16,170 @@ interface Props {
 
 const { lang, page } = Astro.props;
 const texts = ui(lang);
+const { headings } = texts.footer;
 ---
 
-<footer class="site-footer">
-  <div class="wrap footer-row">
+<footer class="site-footer grid-footer">
+  <div class="wrap">
     {page && (
-      <div>
-        <ul class="footer-links">
-          <li>
-            <a href={href(routes.legal[lang])}>{texts.footer.legal}</a>
-          </li>
-          <li>
-            <ExternalLink href={repository} pageLang={lang}>
-              {texts.footer.sourceCode}
-            </ExternalLink>
-          </li>
-          <li>
-            <ExternalLink
-              href={`${repository}/blob/main/LICENSE`}
-              pageLang={lang}
-            >
-              {texts.footer.license}
-            </ExternalLink>
-          </li>
-          <li>
-            <ExternalLink href={discordInvite} pageLang={lang}>
-              {texts.discord.join}
-            </ExternalLink>
-          </li>
-        </ul>
-        <p>{texts.footer.disclaimer}</p>
+      <div class="footer-columns">
+        <div>
+          <h2 data-one-line>{headings.legal}</h2>
+          <ul>
+            <li>
+              <a href={href(routes.legal[lang])}>{texts.footer.legal}</a>
+            </li>
+            <li>
+              <ExternalLink
+                href={`${repository}/blob/main/LICENSE`}
+                pageLang={lang}
+              >
+                {texts.footer.license}
+              </ExternalLink>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 data-one-line>{headings.project}</h2>
+          <ul>
+            <li>
+              <ExternalLink href={repository} pageLang={lang}>
+                {texts.footer.sourceCode}
+              </ExternalLink>
+            </li>
+            <li>
+              <a href={href(routes.patchNotes[lang])}>
+                {texts.footer.patchNotes}
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 data-one-line>{headings.community}</h2>
+          <ul>
+            <li>
+              <ExternalLink href={discordInvite} pageLang={lang}>
+                {texts.discord.join}
+              </ExternalLink>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 data-one-line>{headings.tools}</h2>
+          <ul>
+            <li>
+              <ExternalLink href={pathweaver} pageLang={lang}>
+                {texts.footer.pathweaver}
+              </ExternalLink>
+            </li>
+          </ul>
+        </div>
       </div>
     )}
-    <p class:list={["site-brand", "footer-brand", { "is-alone": !page }]}>
-      {texts.site.name}
-      <ExternalLink
-        class="footer-by"
-        href="https://sylent.art"
-        hreflang="fr"
-        pageLang={lang}
-      >
-        {texts.footer.author}
-      </ExternalLink>
-    </p>
+    <div class="footer-end">
+      {page && <p>{texts.footer.disclaimer}</p>}
+      <p class:list={["site-brand", "footer-brand", { "is-alone": !page }]}>
+        {texts.site.name}
+        <ExternalLink
+          class="footer-by"
+          href="https://sylent.art"
+          hreflang="fr"
+          pageLang={lang}
+        >
+          {texts.footer.author}
+        </ExternalLink>
+      </p>
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
+    --grid-step: var(--grid-step-footer);
+
     container-type: inline-size;
-    padding-block: var(--space-8);
+    padding-block: var(--space-10) var(--space-8);
     background-image: var(--grid-image);
-    background-size: 40px 40px;
+    background-size: var(--grid-step) var(--grid-step);
     color: var(--color-text-weak);
     font-size: var(--size-label);
   }
 
-  .footer-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-4) var(--space-8);
+  /* The grid of the footer is whole, without the fades of the other grids: so is its fluid. */
+  .site-footer > :global(.grid-fluid) {
+    inset: 0;
+    mask-image: none;
   }
 
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    margin-bottom: var(--space-2);
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    gap: var(--space-8) var(--space-20);
+    margin-bottom: var(--space-12);
+  }
+
+  @container (width <= 720px) {
+    .footer-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* White capitals on a blade of deep red, its corner cut, with the outline of the same blade
+     behind, right and down; the blade is solid, so that it hides the outline where they
+     overlap. */
+  h2 {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    margin: 0;
+    padding: 6px 18px 6px 10px;
+    color: var(--color-text);
+    font-family: var(--font-title);
+    font-size: 12px;
+    font-weight: var(--weight-title);
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  h2::before,
+  h2::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  h2::before {
+    z-index: -1;
+    background: var(--color-blade);
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--blade-cut)) 100%, 0 100%);
+  }
+
+  /* The outline: the blade, less the same blade 1 px inside it. */
+  h2::after {
+    z-index: -2;
+    background: var(--color-blade-outline);
+    transform: translate(var(--blade-offset), var(--blade-offset));
+    clip-path: polygon(
+      evenodd,
+      0 0,
+      100% 0,
+      calc(100% - var(--blade-cut)) 100%,
+      0 100%,
+      0 0,
+      1px 1px,
+      1px calc(100% - 1px),
+      calc(100% - var(--blade-cut) - 1.4px) calc(100% - 1px),
+      calc(100% - 1.4px) 1px,
+      1px 1px
+    );
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
   }
 
   /* Like the links under the download buttons: red, white under the pointer, without an
@@ -95,6 +191,15 @@ const texts = ui(lang);
 
   a:hover {
     color: var(--color-text);
+  }
+
+  /* The disclaimer on the left, the name on the right. */
+  .footer-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-8);
   }
 
   /* The name at the size of the header, alone, at the bottom right, clear of the back-to-top

@@ -89,7 +89,17 @@ const wrapped = () =>
     const style = getComputedStyle(element);
     const line =
       parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2;
-    const lines = Math.round(element.getBoundingClientRect().height / line);
+    // The height of the text only, without the padding and the border (the blades of the footer
+    // headings have some).
+    const height =
+      element.getBoundingClientRect().height -
+      [
+        style.paddingTop,
+        style.paddingBottom,
+        style.borderTopWidth,
+        style.borderBottomWidth,
+      ].reduce((sum, value) => sum + parseFloat(value), 0);
+    const lines = Math.round(height / line);
     const text = element.textContent.trim();
     if (lines > 1) return [`« ${text} » on ${lines} lines`];
     const range = document.createRange();
