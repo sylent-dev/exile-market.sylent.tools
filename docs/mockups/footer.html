@@ -25,10 +25,6 @@
   .page-tabs { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px; background: #1b1d20; border-bottom: 1px solid #3a3f45; font: 14px/1.4 system-ui, sans-serif; }
   .page-tabs .group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
   .page-tabs .group > span { margin-right: 4px; color: #adb5bd; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
-  .page-tabs .group > span.sub { margin: 0 2px 0 8px; color: #6c757d; font-size: 11px; }
-  .page-tabs .replay { border-color: #a80f18; }
-  .page-tabs label { display: flex; align-items: center; gap: 8px; color: #dee2e6; }
-  .page-tabs input[type="range"] { width: 160px; accent-color: #a80f18; }
   .page-tabs button { padding: 4px 10px; border: 1px solid #3a3f45; border-radius: 4px; background: #24272b; color: #dee2e6; font: inherit; cursor: pointer; }
   .page-tabs button[aria-pressed="true"] { background: #e9ecef; color: #1b1d20; border-color: #e9ecef; }
   .page-header { padding: 18px 16px; color: #e9ecef; font: 14px/1.5 system-ui, sans-serif; }
@@ -52,6 +48,10 @@
     --color-control: #0a0a0ab3; --color-control-hover: #0a0a0af2;
     --width-content: 1120px; --size-top-button: 48px; --gutter: var(--space-5);
     --band-padding: var(--space-20);
+    /* New: the blade of the footer headings. */
+    --color-blade: color-mix(in srgb, var(--color-accent-deep) 80%, var(--color-background));
+    --color-blade-outline: color-mix(in srgb, var(--color-accent-deep) 35%, transparent);
+    --blade-cut: 10px; --blade-offset: 5px;
     --grid-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
   }
 
@@ -75,100 +75,19 @@
 
   /* The four headings, side by side on a computer, one under the other on a phone (owner,
      2026-11-29). */
-  .footer-columns { display: grid; grid-template-columns: repeat(4, max-content); gap: var(--space-8) var(--space-20); counter-reset: column; }
-  .wide-columns .footer-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--space-12); }
-  @container (width <= 720px) { .footer-columns, .wide-columns .footer-columns { grid-template-columns: 1fr; gap: var(--space-8); } }
-  .footer-column { position: relative; counter-increment: column; }
-  .footer-column ul { position: relative; display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+  .footer-columns { display: grid; grid-template-columns: repeat(4, max-content); gap: var(--space-8) var(--space-20); }
+  @container (width <= 720px) { .footer-columns { grid-template-columns: 1fr; } }
+  .footer-column ul { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
   .site-footer a { color: var(--color-accent); text-decoration: none; }
   .site-footer a:hover { color: var(--color-text); }
 
-  /* ———— The headings, twelve treatments (?heading=). ———— */
-  .footer-column h2 { color: var(--color-text); font: 700 12px / 1.2 var(--font-title); letter-spacing: 0.08em; text-transform: uppercase; }
-
-  /* Normal. */
-  /* N1 · White capitals, widely spaced. */
-  [data-heading="n1"] .footer-column h2 { font-weight: 600; letter-spacing: 0.18em; }
-  /* N2 · The serif italic of the subtitle, in grey. */
-  [data-heading="n2"] .footer-column h2 { color: var(--color-text-weak); font: italic 500 23px / 1 var(--font-subtitle); letter-spacing: 0; text-transform: none; }
-  /* N3 · Numbered, 01 to 04, the number in grey. */
-  [data-heading="n3"] .footer-column h2 { font: 800 15px / 1.2 var(--font-title); letter-spacing: -0.01em; text-transform: none; }
-  [data-heading="n3"] .footer-column h2::before { content: counter(column, decimal-leading-zero); margin-right: 10px; color: var(--color-text-faint); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
-
-  /* High. */
-  /* E1 · A dash of deep red before white capitals. */
-  [data-heading="e1"] .footer-column h2 { letter-spacing: 0.14em; }
-  [data-heading="e1"] .footer-column h2::before { content: ""; display: inline-block; width: 18px; height: 2px; margin-right: 10px; vertical-align: middle; background: var(--color-accent-deep); }
-  /* E2 · A large title ending in a red full stop, like the headline. */
-  [data-heading="e2"] .footer-column h2 { font: 800 22px / 1 var(--font-title); letter-spacing: -0.045em; white-space: nowrap; text-transform: none; }
-  [data-heading="e2"] .footer-column h2::after { content: "."; color: var(--color-accent); }
-  /* E3 · A red shard before the capitals, a piece of the burst of the first screen. */
-  [data-heading="e3"] .footer-column h2 { display: flex; gap: 10px; align-items: center; letter-spacing: 0.12em; }
-  [data-heading="e3"] .footer-column h2::before { content: ""; width: 11px; height: 11px; background: var(--color-accent); clip-path: polygon(0 10%, 100% 0, 55% 100%); }
-
-  /* Explosive. */
-  /* X1 · A huge red watermark behind the links, like the 404 of the not-found page. */
-  [data-heading="x1"] .footer-column { padding-top: 6px; }
-  [data-heading="x1"] .footer-column h2 { color: var(--color-accent); font: 800 30px / 0.9 var(--font-title); letter-spacing: -0.05em; text-transform: none; white-space: nowrap; opacity: 0.22; }
-  [data-heading="x1"] .footer-column ul { margin-top: -14px; padding-left: 4px; }
-  /* X2 · A chromatic split, red and white ghosts beside the title, that shakes under the pointer. */
-  [data-heading="x2"] .footer-column h2 { font: 800 17px / 1.1 var(--font-title); letter-spacing: 0.02em; text-shadow: -2px 0 var(--color-accent-deep), 2px 0 #ffffff40; }
-  [data-heading="x2"] .footer-column:hover h2 { animation: x2-glitch 0.35s steps(2) infinite; }
-  @keyframes x2-glitch { 0% { text-shadow: -3px 0 var(--color-accent-deep), 3px 0 #ffffff40; transform: translateX(1px); } 50% { text-shadow: 3px 1px var(--color-accent-deep), -2px -1px #ffffff40; transform: translateX(-1px); } 100% { text-shadow: -2px 0 var(--color-accent-deep), 2px 0 #ffffff40; } }
-  /* X3 · White capitals on a blade of deep red, its corner cut. The blades are spans behind the
-     text: the first is the front one, at the opacity of the slider (?blade=); the others give
-     depth, one treatment per tab (?depth=). */
-  [data-heading="x3"] .footer-column h2 { --blade-shape: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); position: relative; isolation: isolate; display: inline-block; padding: 6px 18px 6px 10px; font-weight: 800; letter-spacing: 0.1em; }
-  .blades { display: none; }
-  [data-heading="x3"] .blades { position: absolute; inset: 0; z-index: -1; display: block; }
-  .blades i { position: absolute; inset: 0; display: none; clip-path: var(--blade-shape); background: var(--color-accent-deep); }
-  .blades i:nth-child(1) { z-index: 4; display: block; background: color-mix(in srgb, var(--color-accent-deep) var(--blade-opacity, 30%), transparent); }
-  /* Front, two treatments (?front=): glass lets the blade behind and the grid show through it;
-     solid is the same color, mixed with the background, and hides them. */
-  [data-front="solid"] .blades i:nth-child(1) { background: color-mix(in srgb, var(--color-accent-deep) var(--blade-opacity, 30%), var(--color-background)); }
-  /* B1 · Shadow: the same blade behind, in full red, 4 px right and down. */
-  [data-depth="b1"] .blades i:nth-child(2) { z-index: 3; display: block; transform: translate(4px, 4px); }
-  /* B2 · Outline: behind, only the outline of the blade, 5 px right and down. */
-  [data-depth="b2"] .blades i:nth-child(2) { z-index: 3; display: block; opacity: var(--outline-opacity, 100%); transform: translate(5px, 5px); clip-path: polygon(evenodd, 0 0, 100% 0, calc(100% - 10px) 100%, 0 100%, 0 0, 1px 1px, 1px calc(100% - 1px), calc(100% - 11.4px) calc(100% - 1px), calc(100% - 1.4px) 1px, 1px 1px); }
-  /* B3 · Stack: three blades stepping back, fading. */
-  [data-depth="b3"] .blades i:nth-child(n + 2) { display: block; }
-  [data-depth="b3"] .blades i:nth-child(2) { z-index: 3; transform: translate(3px, 3px); opacity: 0.75; }
-  [data-depth="b3"] .blades i:nth-child(3) { z-index: 2; transform: translate(6px, 6px); opacity: 0.45; }
-  [data-depth="b3"] .blades i:nth-child(4) { z-index: 1; transform: translate(9px, 9px); opacity: 0.2; }
-  /* B4 · Lit edge: the blade behind in bright red, 3 px up and left, like light on its edge. */
-  [data-depth="b4"] .blades i:nth-child(2) { z-index: 3; display: block; transform: translate(-3px, -3px); background: var(--color-accent); }
-  /* B5 · Slide: B1 at rest; under the pointer, the front blade slides onto the one behind. */
-  [data-depth="b5"] .blades i:nth-child(2) { z-index: 3; display: block; transform: translate(4px, 4px); }
-  [data-depth="b5"] .blades i:nth-child(1) { transition: transform 0.25s var(--ease-draw, ease-out); }
-  [data-depth="b5"] .footer-column:hover .blades i:nth-child(1) { transform: translate(4px, 4px); }
-  /* B6 · Ember: the blade behind blurred into a red glow. */
-  [data-depth="b6"] .blades i:nth-child(2) { z-index: 3; display: block; transform: translate(2px, 3px) scale(1.04); background: var(--color-accent); opacity: 0.55; filter: blur(7px); clip-path: none; }
-  /* B7 · Tilt: the blade behind turned by 4 degrees, as if thrown on the other. */
-  [data-depth="b7"] .blades i:nth-child(2) { z-index: 3; display: block; transform: rotate(-4deg) translate(2px, 2px); }
-
-  /* Discovery. */
-  /* D1 · A terminal: « > legal », typed once in sight, with a red cursor. */
-  [data-heading="d1"] .footer-column h2 { color: var(--color-text-weak); font: 500 14px / 1.2 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; letter-spacing: 0; text-transform: lowercase; }
-  [data-heading="d1"] .footer-column h2::before { content: "> "; color: var(--color-text-faint); }
-  [data-heading="d1"] .footer-column h2 .typed { display: inline-block; max-width: 0; vertical-align: bottom; overflow: hidden; white-space: nowrap; }
-  [data-heading="d1"] .footer-column h2::after { content: ""; display: inline-block; width: 8px; height: 2px; margin-left: 2px; vertical-align: baseline; background: var(--color-accent); animation: d1-caret 1s steps(1) infinite; }
-  [data-heading="d1"] .is-typing .footer-column h2 .typed { max-width: 20ch; animation: d1-type 0.6s steps(12) both; animation-delay: calc(var(--index) * 0.5s); }
-  @keyframes d1-type { from { max-width: 0; } to { max-width: 20ch; } }
-  @keyframes d1-caret { 50% { opacity: 0; } }
-  /* D2 · An item tooltip: the title centered between two red lines that fade outwards. */
-  [data-heading="d2"] .footer-column { text-align: center; }
-  [data-heading="d2"] .footer-column h2 { display: flex; gap: 10px; align-items: center; font-weight: 700; letter-spacing: 0.16em; white-space: nowrap; }
-  [data-heading="d2"] .footer-column h2::before, [data-heading="d2"] .footer-column h2::after { content: ""; flex: 1; min-width: 16px; height: 1px; background: linear-gradient(to right, transparent, var(--color-accent-deep)); }
-  [data-heading="d2"] .footer-column h2::after { transform: scaleX(-1); }
-  /* D3 · Channels of the Discord server: « # legal », the hash in deep red. */
-  [data-heading="d3"] .footer-column h2 { color: var(--color-text-weak); font: 700 15px / 1.2 var(--font-title); letter-spacing: 0; text-transform: none; transition: color 0.2s; }
-  [data-heading="d3"] .footer-column h2::before { content: "#"; margin-right: 5px; color: var(--color-accent-deep); font-size: 18px; font-weight: 800; }
-  [data-heading="d3"] .footer-column:hover h2 { color: var(--color-text); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .site *, .site *::before, .site *::after { animation: none !important; transition: none !important; }
-    [data-heading="d1"] .footer-column h2 .typed { max-width: none; }
-  }
+  /* The headings (owner, 2026-11-29): white capitals on a blade of deep red, its corner cut, with
+     the outline of the same blade 5 px behind, right and down. The blade mixes the red with the
+     background, so that it hides the outline where they overlap. */
+  .footer-column h2 { position: relative; isolation: isolate; display: inline-block; padding: 6px 18px 6px 10px; color: var(--color-text); font: 800 12px / 1.2 var(--font-title); letter-spacing: 0.1em; text-transform: uppercase; }
+  .footer-column h2::before, .footer-column h2::after { content: ""; position: absolute; inset: 0; }
+  .footer-column h2::before { z-index: -1; background: var(--color-blade); clip-path: polygon(0 0, 100% 0, calc(100% - var(--blade-cut)) 100%, 0 100%); }
+  .footer-column h2::after { z-index: -2; background: var(--color-blade-outline); transform: translate(var(--blade-offset), var(--blade-offset)); clip-path: polygon(evenodd, 0 0, 100% 0, calc(100% - var(--blade-cut)) 100%, 0 100%, 0 0, 1px 1px, 1px calc(100% - 1px), calc(100% - var(--blade-cut) - 1.4px) calc(100% - 1px), calc(100% - 1.4px) 1px, 1px 1px); }
 
   /* The last row: the disclaimer on the left, the name on the right. */
   .footer-end { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4) var(--space-8); margin-top: var(--space-12); }
@@ -191,39 +110,17 @@
 <header class="page-header">
   <h1>Step 5k · The footer by category</h1>
   <p><strong>Decided (owner, 2026-11-29):</strong> lead A of the wireframe: four headings side by side, one under the other on a phone, then the disclaimer and « Exile Market / by Sylent » at the bottom right, clear of the back-to-top button, without a line above them. « License GPL » / « Licence GPL ». The links red, as before; Pathweaver, its name alone. See docs/branding.md.</p>
-  <p><strong>To choose:</strong> the headings, twelve treatments from normal to discovery. X2 shakes under the pointer and D1 types itself once the footer is in sight (« Replay » types it again): until now the motion of the site stays on the first screen. Look at the French and at a phone too.</p>
+  <p><strong>Headings (owner, 2026-11-29):</strong> « X3 · Red blade » with « B2 · Outline »: white capitals on a blade of deep red, its corner cut, solid, at 80 % of the red; behind it, 5 px right and down, the outline of the same blade at 35 %. The other treatments are in docs/branding.md, Set aside.</p>
 </header>
 <div class="site-frame" id="frame"><div class="site" id="site"></div></div>
 <script>
   const VARIANTS = {
     system: { label: "System", options: { computer: "Computer", phone: "Phone" }, fallback: "computer" },
     lang: { label: "Language", options: { en: "English", fr: "Français" }, fallback: "fr" },
-    heading: {
-      label: "Headings",
-      options: {
-        n1: "N1 · White capitals", n2: "N2 · Serif italic", n3: "N3 · Numbered",
-        e1: "E1 · Red dash", e2: "E2 · Large, red full stop", e3: "E3 · Red shard",
-        x1: "X1 · Red watermark", x2: "X2 · Chromatic split", x3: "X3 · Red blade",
-        d1: "D1 · Terminal", d2: "D2 · Item tooltip", d3: "D3 · Discord channels",
-      },
-      groups: { Normal: ["n1", "n2", "n3"], High: ["e1", "e2", "e3"], Explosive: ["x1", "x2", "x3"], Discovery: ["d1", "d2", "d3"] },
-      fallback: "x3",
-    },
-    depth: {
-      label: "Blade depth",
-      options: { b0: "B0 · Flat", b1: "B1 · Shadow", b2: "B2 · Outline", b3: "B3 · Stack", b4: "B4 · Lit edge", b5: "B5 · Slide", b6: "B6 · Ember", b7: "B7 · Tilt" },
-      fallback: "b1",
-      only: "x3",
-    },
-    front: { label: "Front blade", options: { glass: "Glass", solid: "Solid" }, fallback: "glass", only: "x3" },
   };
   const params = new URLSearchParams(location.search);
   const chosen = Object.fromEntries(Object.entries(VARIANTS).map(([key, variant]) =>
     [key, params.get(key) in variant.options ? params.get(key) : variant.fallback]));
-  // X3: the opacity of the red blade, in percent (?blade=).
-  chosen.blade = Math.min(100, Math.max(0, Number(params.get("blade") ?? 30) || 0));
-  // B2: the opacity of the outline behind, in percent (?outline=).
-  chosen.outline = Math.min(100, Math.max(0, Number(params.get("outline") ?? 100) || 0));
 
   const INVITE = "https://discord.gg/nYRxbNankS";
   const REPOSITORY = "https://github.com/sylent-dev/rust-exile-market";
@@ -250,30 +147,22 @@
 
   const external = (href, inner, text, extra = "") =>
     `<a href="${href}" target="_blank" rel="noopener"${extra}>${inner}<span class="new-tab"> (${text.newTab})</span></a>`;
-  // The variants whose headings need the room of four equal columns.
-  const WIDE = ["e2", "x1", "d2"];
-  const column = (title, items, index) =>
-    `<nav class="footer-column" aria-label="${title}" style="--index:${index}"><h2><span class="blades" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="typed">${chosen.heading === "d3" ? title.toLowerCase().replaceAll(" ", "-") : title}</span></h2><ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul></nav>`;
+  const column = (title, items) =>
+    `<nav class="footer-column" aria-label="${title}"><h2>${title}</h2><ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul></nav>`;
 
   function render() {
     const text = CONTENT[chosen.lang];
     document.documentElement.lang = chosen.lang;
     const site = document.getElementById("site");
-    site.dataset.heading = chosen.heading;
-    site.dataset.depth = chosen.depth;
-    site.dataset.front = chosen.front;
-    site.style.setProperty("--blade-opacity", `${chosen.blade}%`);
-    site.style.setProperty("--outline-opacity", `${chosen.outline}%`);
-    site.classList.toggle("wide-columns", WIDE.includes(chosen.heading));
     document.getElementById("frame").classList.toggle("is-phone", chosen.system === "phone");
     site.innerHTML = `
       <section class="help"><div class="wrap"><p>${text.help}<span><a href="#">${text.helpLink}</a>${text.helpRest}</span></p></div></section>
       <footer class="site-footer"><div class="wrap">
         <div class="footer-columns">
-          ${column(text.headings.legal, [`<a href="#">${text.legal}</a>`, external(`${REPOSITORY}/blob/main/LICENSE`, text.license, text)], 0)}
-          ${column(text.headings.project, [external(REPOSITORY, text.source, text), `<a href="#">${text.patchNotes}</a>`], 1)}
-          ${column(text.headings.community, [external(INVITE, text.discord, text)], 2)}
-          ${column(text.headings.tools, [external(PATHWEAVER, text.pathweaver, text)], 3)}
+          ${column(text.headings.legal, [`<a href="#">${text.legal}</a>`, external(`${REPOSITORY}/blob/main/LICENSE`, text.license, text)])}
+          ${column(text.headings.project, [external(REPOSITORY, text.source, text), `<a href="#">${text.patchNotes}</a>`])}
+          ${column(text.headings.community, [external(INVITE, text.discord, text)])}
+          ${column(text.headings.tools, [external(PATHWEAVER, text.pathweaver, text)])}
         </div>
         <div class="footer-end">
           <p>${text.disclaimer}</p>
@@ -283,57 +172,23 @@
       <a class="back-to-top" href="#" aria-label="${text.top}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>`;
   }
 
-  // D1 types its headings once the footer is in sight.
-  let sight;
-  function watchFooter() {
-    sight?.disconnect();
-    const footer = document.querySelector(".site-footer");
-    sight = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      footer.classList.add("is-typing");
-      sight.disconnect();
-    }, { threshold: 0.6 });
-    sight.observe(footer);
-  }
-
-  const slider = (label, key) =>
-    `<div class="group"><span>${label}</span><label><input type="range" min="0" max="100" step="5" value="${chosen[key]}" data-slider="${key}"><output>${chosen[key]} %</output></label></div>`;
-
   function renderTabs() {
     const button = (key, value, label) =>
       `<button type="button" data-key="${key}" data-value="${value}" aria-pressed="${chosen[key] === value}">${label}</button>`;
-    document.getElementById("tabs").innerHTML = Object.entries(VARIANTS).filter(([, variant]) => !variant.only || chosen.heading === variant.only).map(([key, variant]) => {
-      const options = variant.groups
-        ? Object.entries(variant.groups).map(([name, values]) =>
-            `<span class="sub">${name}</span>${values.map((value) => button(key, value, variant.options[value])).join("")}`).join("")
-        : Object.entries(variant.options).map(([value, label]) => button(key, value, label)).join("");
-      return `<div class="group"><span>${variant.label}</span>${options}</div>`;
-    }).join("") + `<div class="group"><button type="button" class="replay" data-replay>↻ Replay</button></div>`
-      + (chosen.heading === "x3" ? slider("Blade opacity", "blade") : "")
-      + (chosen.heading === "x3" && chosen.depth === "b2" ? slider("Outline opacity", "outline") : "");
+    document.getElementById("tabs").innerHTML = Object.entries(VARIANTS).map(([key, variant]) =>
+      `<div class="group"><span>${variant.label}</span>${Object.entries(variant.options).map(([value, label]) => button(key, value, label)).join("")}</div>`).join("");
   }
 
   document.getElementById("tabs").addEventListener("click", (event) => {
-    if (event.target.closest("[data-replay]")) { render(); watchFooter(); return; }
     const button = event.target.closest("button[data-key]");
     if (!button) return;
     chosen[button.dataset.key] = button.dataset.value;
     history.replaceState(null, "", `?${new URLSearchParams(chosen)}`);
     renderTabs();
     render();
-    watchFooter();
-  });
-  document.getElementById("tabs").addEventListener("input", (event) => {
-    const key = event.target.dataset.slider;
-    if (!key) return;
-    chosen[key] = Number(event.target.value);
-    event.target.nextElementSibling.textContent = `${chosen[key]} %`;
-    document.getElementById("site").style.setProperty(`--${key}-opacity`, `${chosen[key]}%`);
-    history.replaceState(null, "", `?${new URLSearchParams(chosen)}`);
   });
   renderTabs();
   render();
-  watchFooter();
 </script>
 </body>
 </html>
