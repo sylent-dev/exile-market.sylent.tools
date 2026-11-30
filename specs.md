@@ -52,7 +52,7 @@ The wording about macOS says what the tool does, not what the game does: Steam l
 
 ## Content tree
 
-The home page, the patch notes and the legal notice, in both languages. There is no navigation beyond the logo, the version number that leads to the patch notes, the language link and the footer.
+The home page, the patch notes, the legal notice, the privacy policy and the code signing policy, in both languages. There is no navigation beyond the logo, the version number that leads to the patch notes, the language link and the footer.
 
 ## Pages
 
@@ -77,7 +77,7 @@ The mock-up (`docs/mockups/home-page.html`, approved by the owner on 2026-11-08)
    - It connects only to poe2scout, the trade site and GitHub. A search on the trade site runs only when the player clicks.
 6. **Questions** / **Questions** (owner, 2026-11-06): six questions, every answer open: nothing folds, no JavaScript. They replace the former blocks « What it needs » and part of « What it does on your computer », so that no text exists twice. Real questions from the streams and GitHub Issues may be added after the launch.
    1. « Is it free? » / « Est-il gratuit ? »: yes, and it asks for no account. Its code is open, and each release is built in public by GitHub Actions, with the checksums of each file.
-   2. « Why does Windows show an alert? » / « Pourquoi Windows affiche-t-il une alerte ? »: it isn't signed for now, so Windows may show a warning at the first launch (about one launch in two in the owner's test of 2026-11-08). If it offers « More info », choose it, then « Run anyway »; if it only offers OK, confirm and start the tool again. To refine with the feedback of players.
+   2. « Why does Windows show an alert? » / « Pourquoi Windows affiche-t-il une alerte ? »: it isn't signed for now (« for now » links to the [code signing policy](#code-signing-policy)), so Windows may show a warning at the first launch (about one launch in two in the owner's test of 2026-11-08). If it offers « More info », choose it, then « Run anyway »; if it only offers OK, confirm and start the tool again. To refine with the feedback of players.
    3. « Can my account be at risk? » / « Mon compte risque-t-il quelque chose ? »: the passage below, which the line under the download buttons links to.
    4. « Why must the game run in windowed fullscreen? » / « Pourquoi le jeu doit-il être en plein écran fenêtré ? »: windowed fullscreen or a window both work. In exclusive fullscreen, the game lets no application copy the item or show its price over it.
    5. « Which languages of the game are supported? » / « Quelles langues du jeu sont prises en charge ? »: a game client in English or in French: the tool reads no other language.
@@ -106,7 +106,7 @@ The mock-up (`docs/mockups/home-page.html`, approved by the owner on 2026-11-08)
    The words « developer documentation » link to the official page. The forum reply is cited without a link: its thread names another application in its title.
 
 7. **Help**: a problem goes to GitHub Issues, or to the bug report button of the application.
-8. **Footer** (owner, 2026-11-29, step 5k): four headings with their links, side by side on a computer, two by two on a tablet, one under the other on a phone: « Legal » / « Informations légales » (the legal notice, « License GPL » / « Licence GPL », linked to the license of the application, `GPL-3.0-or-later`), « Project » / « Projet » (the source code, the patch notes), « Community » / « Communauté » (« Join us on Discord » / « Rejoins-nous sur Discord », the link of [Main action](#main-action), as plain text), « Other tools » / « Autres outils » (Pathweaver, the owner's other tool for Path of Exile 2, its name alone, at `https://pathweaver.sylent.tools`); then the disclaimer, and the name with « by Sylent » / « par Sylent » under it, a discreet link to sylent.art, at the bottom right. The same footer on every page that has one; its layout came from a wireframe (lead A, removed with this step, kept in the Git history), and the mock-up `docs/mockups/footer.html` is its reference.
+8. **Footer** (owner, 2026-11-29, step 5k): four headings with their links, side by side on a computer, two by two on a tablet, one under the other on a phone: « Legal » / « Informations légales » (the legal notice, the privacy policy, the code signing policy, « License GPL » / « Licence GPL », linked to the license of the application, `GPL-3.0-or-later`), « Project » / « Projet » (the source code, the patch notes), « Community » / « Communauté » (« Join us on Discord » / « Rejoins-nous sur Discord », the link of [Main action](#main-action), as plain text), « Other tools » / « Autres outils » (Pathweaver, the owner's other tool for Path of Exile 2, its name alone, at `https://pathweaver.sylent.tools`); then the disclaimer, under it the sentence of the SignPath Foundation (see [Code signing policy](#code-signing-policy)), and the name with « by Sylent » / « par Sylent » under it, a discreet link to sylent.art, at the bottom right. Behind them, the red emblem as a watermark, its center at 75 % of the width of the footer, 320 px wide, at 10 %, its lower 35 % cut by the bottom of the page on purpose, the same at every width (owner, 2026-11-30, step 5l). The same footer on every page that has one; its layout came from a wireframe (lead A, removed with this step, kept in the Git history), and the mock-up `docs/mockups/footer.html` is its reference.
 
 ### Patch notes
 
@@ -123,7 +123,31 @@ The mock-up (`docs/mockups/home-page.html`, approved by the owner on 2026-11-08)
 
 ### Legal notice
 
-One column: the publisher, the host, the statistics of the site, the credits, then a button back to the home page. See [Contact details and legal information](#contact-details-and-legal-information).
+One column: the publisher, the host, a line that leads to the privacy policy, the credits, then a button back to the home page. See [Contact details and legal information](#contact-details-and-legal-information).
+
+### Privacy policy
+
+« Privacy policy » / « Politique de confidentialité » (step 5l, 2026-11-30): what the application sends and keeps, and what the site counts, in the layout of the legal notice. The SignPath Foundation asks for it, linked from the home page, which is also the download page, and from the code signing policy: a program that sends data to systems it doesn't name must describe it there. Its blocks, checked in the code and in the specifications of the application on 2026-11-30:
+
+- **In short**: no account, no telemetry, no counter, no advertising; nothing is sold or shared; three services, named below.
+- **What the application sends**: poe2scout (`api.poe2scout.com`, a public price database), the league and the categories of prices, at launch, when the league changes, then every hour, a copied item priced from these local data without a request; the official trade site (`www.pathofexile.com`, `fr.pathofexile.com`), the search built from the copied item only when the player clicks the search or the refresh, never in the background, and the names of the items and the templates of the stats once a day, without an account or a session cookie; GitHub (`api.github.com`), the latest published version, once at launch, for the update notice. Each request says only the name of the application, its version and the address of its repository (`exile-market/<version> (+https://github.com/sylent-dev/rust-exile-market)`), besides the IP address that any service sees.
+- **The bug report**: the application sends nothing itself; it opens in the browser the issue form of GitHub, filled with what the player sees in its preview (the version, the system, the languages, the league, the settings, the last lines of the log, and the item shown if its box is checked); the player signs in to their own GitHub account and sends it, or not. The log never holds the texts copied outside the game, writes the home folder `~` and the names of the other windows « another window ».
+- **The clipboard**: the application reads the text copied in the game to price it; a text copied elsewhere is neither kept nor written to the log.
+- **On your computer only**: the settings (`settings.toml`, `window.ron`), the cache (the prices, the names of the items, the wait and the limits of the trade site, a lock file) and the log.
+- **The pages it opens**: some buttons open a page in the browser (the trade site, the release page on GitHub, the Ko-fi page), under the policy of that site.
+- **This site**: the statistics of GoatCounter, moved from the legal notice ([Contact details and legal information](#contact-details-and-legal-information)), and GitHub Pages, which logs the IP address of each visitor for security purposes (its documentation, read on 2026-11-30), with a link to the privacy statement of GitHub.
+- **Contact**: the issues of the application on GitHub; then the date of the last update of the policy.
+
+### Code signing policy
+
+« Code signing policy » / « Politique de signature de code » (step 5l, 2026-11-30): the page the SignPath Foundation asks of the projects it signs (`../rust-exile-market/docs/code-signing.md`), in the layout of the legal notice.
+
+- **The sentence**, word for word on the English pages: « Free code signing provided by SignPath.io, certificate by SignPath Foundation », « SignPath.io » linked to `https://about.signpath.io` and « SignPath Foundation » to `https://signpath.org`; on the French pages, « Signature de code gratuite fournie par SignPath.io, certificat de la SignPath Foundation », with the same links (owner, 2026-11-30). It also stands under the disclaimer of the footer, on every page that has one, from step 5l on (owner, 2026-11-30), before SignPath has accepted the project: this page says the rest.
+- **Until the signature ships**: the signature is being set up with the SignPath Foundation, and the Windows executable of the current version isn't signed yet; no date. The block goes once the first signed release is out.
+- **The team**: authors, reviewers and approvers, the three roles held by Sylent alone, linked to `https://github.com/sylent-dev`.
+- **How it is signed**: only the Windows executable of the application, built by GitHub Actions from the public repository with its workflow `.github/workflows/release.yml`, never on a personal machine; each signing request approved by hand by an approver; each release with the checksums of its files.
+- **The license**: GPL-3.0-or-later, linked to its text.
+- **The privacy policy**: a link to it.
 
 ### Not-found page
 
@@ -139,6 +163,10 @@ Both languages on one page, one above the other, each with a button to its home 
 | `/fr/notes-de-version/` | Patch notes, in French |
 | `/legal/` | Legal notice, in English |
 | `/fr/mentions-legales/` | Legal notice, in French |
+| `/privacy-policy/` | Privacy policy, in English |
+| `/fr/politique-de-confidentialite/` | Privacy policy, in French |
+| `/code-signing-policy/` | Code signing policy, in English |
+| `/fr/politique-de-signature/` | Code signing policy, in French |
 
 Each page links to the same page in the other language, without any automatic redirect. A path without a page shows the not-found page, in both languages. There is no former URL to redirect: the placeholder has a single page, at the root.
 
@@ -153,7 +181,7 @@ Each page links to the same page in the other language, without any automatic re
 - **The disclaimer**, which the developer documentation of Grinding Gear Games asks of every public application (« some form of the following statement »), in the footer of every page. English pages: « This product isn't affiliated with or endorsed by Grinding Gear Games in any way. » French pages: the sentence of the application, alone, « Ce produit n’est ni affilié à Grinding Gear Games ni approuvé par ce studio, de quelque manière que ce soit. » (owner, 2026-11-06: everything translated).
 - **The screenshots and the video**, captured on 2026-11-13 from the application after its audit, each in English and in French, the tool and the item in the language of the page: the empty window, the price of a unique ring and the filters of a rare bow, and Headhunter in the video. Nothing was left for the owner to capture, since the page shows no image of the game. The window shows the currency icons of the game, which belong to Grinding Gear Games (`../rust-exile-market/docs/images.md`): the page shows them only there, inside the tool, and no other image of the game.
 - **Donations**: one thin line above the header of the home page, of the patch notes (owner, 2026-11-19) and of the legal notice, in both languages: « Exile Market is free. » and the link « Support it on Ko-fi »; « Exile Market est gratuit. » and the link « Soutenez-le sur Ko-fi ». The link leads to the Ko-fi page of the application (step 18 of the application), in English like the other pages the site doesn't own. The not-found page, which holds both languages, has no banner. The donations are free gifts: nothing is paid, nothing is unlocked, and no image or logo of Grinding Gear Games stands near the link. No text says or implies that Grinding Gear Games approves or supports the donations. The legal notice must match them (Contact details and legal information).
-- **Links that leave the site** (owner, 2026-11-14): every link to another site opens in a new tab, so that the page stays open: the Ko-fi page, the release page, GitHub, the documentation of Grinding Gear Games, GoatCounter, sylent.art. Screen readers hear it at the end of the link, « (opens in a new tab) » / « (s’ouvre dans un nouvel onglet) », and nothing shows on the screen. The download buttons stay in the tab, since they start a file without leaving the page.
+- **Links that leave the site** (owner, 2026-11-14): every link to another site opens in a new tab, so that the page stays open: the Ko-fi page, the release page, GitHub, the documentation of Grinding Gear Games, GoatCounter, sylent.art, SignPath. Screen readers hear it at the end of the link, « (opens in a new tab) » / « (s’ouvre dans un nouvel onglet) », and nothing shows on the screen. The download buttons stay in the tab, since they start a file without leaving the page.
 - **Not on this version**: clips of the streams, an interest counter, an email list (`backlog.md`).
 
 ## Brand assets
@@ -165,7 +193,7 @@ From the application (`docs/branding.md`, Brand assets): the emblem, Manrope (SI
 - **Identity**: the page and the legal notice say « Sylent » only (owner, 2026-11-14): no name, SIRET, address, phone number or email address, since the SIRET leads to the owner's address in the public register of companies.
 - **Publisher**: « Sylent », a natural person publishing on a non-professional basis, whose identity the host holds (LCEN, article 1-1, II; [external services](docs/external-services.md#legal-notice)), and the issues of the project on GitHub to contact them. No director of publication: the article asks for one only of a professional publisher. The donations are revenue of the owner's individual business (owner, 2026-11-14), so the site became professional when it started asking for them: the notice must follow article 1-1, I, with a domiciliation address, as soon as the owner has one (step 5e of `roadmap.md`, [external services](docs/external-services.md#legal-notice)).
 - **Host**: GitHub, Inc. (GitHub Pages), its address and phone number.
-- **Statistics**: the site counts its visits with GoatCounter, without a cookie, without storing anything in the browser and without a banner. The notice says what is counted (pages, source of the visit, browser, system, screen size, country), that the counts are anonymous, who hosts them, and where to read GoatCounter's privacy policy. The site has no form and collects nothing else.
+- **Statistics**, in the [privacy policy](#privacy-policy) since step 5l (2026-11-30), the legal notice leading to it: the site counts its visits with GoatCounter, without a cookie, without storing anything in the browser and without a banner. The policy says what is counted (pages, source of the visit, browser, system, screen size, country), that the counts are anonymous, who hosts them, and where to read GoatCounter's privacy policy. The site has no form and collects nothing else.
 - **Contact for players**: GitHub Issues and the bug report button of the application; the site shows no email address or phone number.
 - **Credits**: Manrope and Cormorant Garamond, under the SIL Open Font License. Three.js, with its copyright, under the MIT License, linked to its text. Path of Exile and its images belong to Grinding Gear Games.
 

@@ -21,6 +21,7 @@ Source: [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-w
 - **For this site** (2026-11-06): a free tool with no sale and no payment, so the commercial clause above isn't a concern for v0.1.
 - **Donations** (read on 2026-11-14 in the Pages section of the [GitHub Terms for Additional Products and Features](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features), effective 2026-08-27): « Some monetization efforts are permitted on Pages, such as donation buttons and crowdfunding links. » The donation banner is one of them.
 - **The video** counts against the 100 GB: at 3 MB, that is about 33,000 plays a month, hence the limit in `specs.md`. The downloads don't count: the release files are served by GitHub Releases, not by Pages.
+- **Visitors' IP addresses** ([What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), Data collection, read on 2026-11-30): « When a GitHub Pages site is visited, the visitor's IP address is logged and stored for security purposes, regardless of whether the visitor has signed into GitHub or not. » No retention period on that page; it points to the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). The privacy policy of the site says so (`specs.md`, Privacy policy).
 - **Domain**: `sylent.tools` is verified in the owner's GitHub account (owner, 2026-11-06), which protects it from being claimed by another account.
 
 ## Legal notice
@@ -100,6 +101,10 @@ Source: [Events that trigger workflows](https://docs.github.com/en/actions/refer
 - A schedule runs on the default branch only, in UTC, at most every 5 minutes.
 - It can be delayed when GitHub Actions is busy, the start of each hour above all, and a run may even be dropped: the next night catches up, and the manual button stays.
 - **In a public repository, a schedule is turned off after 60 days without activity in the repository.** The page then stops following the releases: turn it back on in **Actions**, the workflow **Deploy**, **Enable workflow**, or with `gh workflow enable deploy.yml`. Accepted by the owner on 2026-11-18, to check at the retrospective of each cycle.
+
+## SignPath Foundation (code signing of the application)
+
+The rules, the form and the risks are in the repository of the application, `../rust-exile-market/docs/code-signing.md` (read on 2026-11-29). What they ask of this site (step 5l): the home page and the download page, the same page here, say « Code signing policy » and the sentence « Free code signing provided by SignPath.io, certificate by SignPath Foundation » with its two links, and link to a privacy policy; the code signing policy names the roles of the team. The sentence shows from step 5l on, before SignPath has accepted the project (owner, 2026-11-30): the code signing policy says the signature is being set up and the current executable isn't signed yet.
 
 ## Other services
 
