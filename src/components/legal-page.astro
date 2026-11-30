@@ -1,29 +1,62 @@
 ---
-// The legal notice, in the language of its route (src/pages/legal.astro,
-// src/pages/fr/mentions-legales.astro). Its texts are in src/content/<lang>/legal.json; a line
-// may hold a link, hence set:html, on texts that come only from those files. `{issues}` stands for
-// the address of the issues of the application, kept in src/lib/application.ts only.
-import en from "../content/en/legal.json";
-import fr from "../content/fr/legal.json";
+// The pages of text in one column under a short grid: the legal notice, the privacy policy and the
+// code signing policy (specs.md, Pages), in the language of their route (src/pages/legal.astro,
+// privacy-policy.astro, code-signing-policy.astro and their French twins). Their texts are in
+// src/content/<lang>/<page>.json; a line may hold a link, hence set:html, on texts that come only
+// from those files and from src/i18n/. A word in braces stands for an address or a text kept in one
+// place (src/lib/fill.ts): `{issues}`, `{repository}`, `{license}`, `{workflow}` and `{owner}` in
+// src/lib/application.ts, `{privacy}` for the privacy policy, `{signpath}` for the sentence of the
+// SignPath Foundation (the footer shows it too), `{userAgent}` for what the application says it is
+// in each request, with the latest version.
+import enCodeSigning from "../content/en/code-signing.json";
+import enLegal from "../content/en/legal.json";
+import enPrivacy from "../content/en/privacy.json";
+import frCodeSigning from "../content/fr/code-signing.json";
+import frLegal from "../content/fr/legal.json";
+import frPrivacy from "../content/fr/privacy.json";
 import SiteLayout from "../layouts/site-layout.astro";
-import { issues } from "../lib/application";
+import {
+  issues,
+  license,
+  ownerAccount,
+  releaseWorkflow,
+  repository,
+} from "../lib/application";
 import { withNewTabs } from "../lib/external-link";
-import { type Lang, routes } from "../lib/i18n";
+import { fill } from "../lib/fill";
+import { type Lang, routes, ui } from "../lib/i18n";
+import { latestVersion } from "../lib/patch-notes";
 import { href } from "../lib/url";
 import OutlineButton from "./outline-button.astro";
 
 interface Props {
   lang: Lang;
+  page: "legal" | "privacy" | "codeSigning";
 }
 
-const { lang } = Astro.props;
-const pages: Record<Lang, typeof en> = { en, fr };
-const page = pages[lang];
+const { lang, page: id } = Astro.props;
+const pages = {
+  legal: { en: enLegal, fr: frLegal },
+  privacy: { en: enPrivacy, fr: frPrivacy },
+  codeSigning: { en: enCodeSigning, fr: frCodeSigning },
+};
+const page = pages[id][lang];
+const values: Record<string, string> = {
+  issues,
+  repository,
+  license,
+  workflow: releaseWorkflow,
+  owner: ownerAccount,
+  privacy: href(routes.privacy[lang]),
+  signpath: ui(lang).footer.signpath,
+  userAgent: `exile-market/${latestVersion ?? "x.y.z"} (+${repository})`,
+};
+const line = (text: string) => withNewTabs(fill(text, values), lang);
 ---
 
 <SiteLayout
   lang={lang}
-  page="legal"
+  page={id}
   title={page.title}
   description={page.description}
 >
@@ -38,13 +71,8 @@ const page = pages[lang];
         {page.sections.map(({ heading, lines }) => (
           <section>
             <h2>{heading}</h2>
-            {lines.map((line) => (
-              <p
-                set:html={withNewTabs(
-                  line.replaceAll("{issues}", issues),
-                  lang,
-                )}
-              />
+            {lines.map((text) => (
+              <p set:html={line(text)} />
             ))}
           </section>
         ))}
@@ -57,7 +85,6 @@ const page = pages[lang];
     </div>
   </div>
 </SiteLayout>
-
 <style>
   .legal-head {
     padding-block: var(--space-16);
@@ -95,6 +122,15 @@ const page = pages[lang];
 
   p + p {
     margin-top: var(--space-1);
+  }
+
+  /* What the application says it is, in the privacy policy: long and without spaces, so it may
+     break anywhere on a phone. */
+  .legal :global(code) {
+    font-family: var(--font-code);
+    font-size: 0.9em;
+    font-weight: var(--weight-text);
+    overflow-wrap: anywhere;
   }
 
   .legal-back {

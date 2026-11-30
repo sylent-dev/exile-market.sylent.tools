@@ -2,6 +2,11 @@
 export const repository = "https://github.com/sylent-dev/rust-exile-market";
 export const issues = `${repository}/issues`;
 export const releases = `${repository}/releases`;
+// The license of the application, its release workflow and the GitHub account of its owner: the
+// footer and the code signing policy link to them.
+export const license = `${repository}/blob/main/LICENSE`;
+export const releaseWorkflow = `${repository}/blob/main/.github/workflows/release.yml`;
+export const ownerAccount = "https://github.com/sylent-dev";
 
 // The archives of the latest release, under names that never change from one version to the next
 // (roadmap.md, Needed in rust-exile-market).

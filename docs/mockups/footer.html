@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mock-up · Footer by category</title>
 <!--
+  Step 5l (owner, 2026-11-30): the two pages of the code signing policy and of the privacy policy
+  under « Legal », the sentence that the SignPath Foundation asks under the disclaimer, and the red
+  emblem as a watermark cut by the bottom of the footer.
   Mock-up of step 5k (html-mockups skill): the footer by category, lead A of
   the wireframe (owner, 2026-11-29; in the Git history): four headings in columns, then the
   disclaimer on its own line and the name at the bottom right, clear of the back-to-top button.
@@ -33,6 +36,7 @@
   .page-header strong { color: #e9ecef; }
   .site-frame { margin: 0 auto 40px; }
   .site-frame.is-phone { width: 390px; }
+  .site-frame.is-tablet { width: 820px; }
 
   /* The tokens of the site (src/styles/tokens.css) that the end of the page and the footer use. */
   :root {
@@ -81,10 +85,14 @@
   /* The four headings, side by side on a computer, one under the other on a phone (owner,
      2026-11-29). */
   .footer-columns { display: grid; grid-template-columns: repeat(4, max-content); gap: var(--space-8) var(--space-20); }
+  @container (width <= 960px) { .footer-columns { grid-template-columns: repeat(2, max-content); } }
   @container (width <= 720px) { .footer-columns { grid-template-columns: 1fr; } }
+  /* Step 5l: the sentence of SignPath, a second line under the disclaimer. */
+  .footer-notes { display: grid; gap: var(--space-1); }
   .footer-column ul { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
   .site-footer a { color: var(--color-accent); text-decoration: none; }
   .site-footer a:hover { color: var(--color-text); }
+  .site-footer .footer-notes a { text-decoration: underline; text-decoration-color: #858585; text-underline-offset: 3px; }
 
   /* The headings (owner, 2026-11-29): white capitals on a blade of deep red, its corner cut, with
      the outline of the same blade 5 px behind, right and down. The blade mixes the red with the
@@ -108,11 +116,21 @@
   /* The back-to-top button, where it stands once the page is scrolled to its end. */
   .back-to-top { position: absolute; right: var(--space-5); bottom: var(--space-5); display: grid; place-items: center; width: var(--size-top-button); height: var(--size-top-button); border: 1px solid var(--color-button-line); background: var(--color-control); color: var(--color-text-weak); opacity: 0.6; }
   .back-to-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+  /* Step 5l (owner, 2026-11-30): the red emblem as a watermark, its center at 75 % of the width of
+     the footer, 320 px wide, at 6 % (10 % took the red links under 4.5:1), its lower 35 % cut by the bottom of the footer on purpose; over
+     the grid and its fluid, under the text; the same at every width. */
+  .site-footer { overflow: hidden; }
+  .footer-mark { position: absolute; z-index: -1; left: 75%; bottom: calc(-0.35 * 320px); width: 320px; height: 320px; color: var(--color-accent); opacity: 0.06; transform: translateX(-50%); pointer-events: none; }
+  .footer-mark svg { display: block; width: 100%; height: 100%; }
 </style>
 </head>
 <body>
 <nav class="page-tabs" id="tabs" aria-label="Variants"></nav>
 <header class="page-header">
+  <h1>Step 5l · The code signing policy and the privacy policy</h1>
+  <p><strong>Decided (owner, 2026-11-30):</strong> under « Legal », « Privacy policy » and « Code signing policy » between the legal notice and the license. The sentence that the SignPath Foundation asks, word for word on the English pages and translated on the French ones, a second line under the disclaimer (S1; S2, under the links of « Legal », set aside), on every page that has a footer, its two names linked to SignPath.</p>
+  <p><strong>Watermark (owner, 2026-11-30):</strong> the red emblem behind the footer, its center at 75 % of its width, 320 px, at 6 % (10 % chosen first took the red links under 4.5:1, code review), its lower 35 % cut by the bottom on purpose; the same at every width; not on the not-found page.</p>
   <h1>Step 5k · The footer by category</h1>
   <p><strong>Decided (owner, 2026-11-29):</strong> lead A of the wireframe: four headings side by side, one under the other on a phone, then the disclaimer and « Exile Market / by Sylent » at the bottom right, clear of the back-to-top button, without a line above them. « License GPL » / « Licence GPL ». The links red, as before; Pathweaver, its name alone. See docs/branding.md.</p>
   <p><strong>Grid (owner, 2026-11-29):</strong> the red fluid of the other grids of the site runs along the lines of the footer under a mouse, on its cells of 40 px; never with reduced motion.</p>
@@ -121,7 +139,7 @@
 <div class="site-frame" id="frame"><div class="site" id="site"></div></div>
 <script>
   const VARIANTS = {
-    system: { label: "System", options: { computer: "Computer", phone: "Phone" }, fallback: "computer" },
+    system: { label: "System", options: { computer: "Computer", tablet: "Tablet", phone: "Phone" }, fallback: "computer" },
     lang: { label: "Language", options: { en: "English", fr: "Français" }, fallback: "fr" },
   };
   const params = new URLSearchParams(location.search);
@@ -136,6 +154,8 @@
     en: {
       help: "A problem?", helpLink: "Open a GitHub Issue", helpRest: ", or use the “Report a bug” button of the application.",
       headings: { legal: "Legal", project: "Project", community: "Community", tools: "Other tools" },
+      privacy: "Privacy policy", signing: "Code signing policy",
+      signpath: (link) => `Free code signing provided by ${link("https://about.signpath.io", "SignPath.io")}, certificate by ${link("https://signpath.org", "SignPath Foundation")}`,
       legal: "Legal notice", license: "License GPL", source: "Source code", patchNotes: "Patch notes",
       discord: "Join us on Discord", pathweaver: "Pathweaver",
       disclaimer: "This product isn’t affiliated with or endorsed by Grinding Gear Games in any way.",
@@ -144,6 +164,8 @@
     fr: {
       help: "Un problème ?", helpLink: "Ouvrez une issue sur GitHub", helpRest: ", ou utilisez le bouton « Signaler un bug » de l’application.",
       headings: { legal: "Informations légales", project: "Projet", community: "Communauté", tools: "Autres outils" },
+      privacy: "Politique de confidentialité", signing: "Politique de signature de code",
+      signpath: (link) => `Signature de code gratuite fournie par ${link("https://about.signpath.io", "SignPath.io")}, certificat de la ${link("https://signpath.org", "SignPath Foundation")}`,
       legal: "Mentions légales", license: "Licence GPL", source: "Code source", patchNotes: "Notes de version",
       discord: "Rejoins-nous sur Discord", pathweaver: "Pathweaver",
       disclaimer: "Ce produit n’est ni affilié à Grinding Gear Games ni approuvé par ce studio, de quelque manière que ce soit.",
@@ -161,17 +183,19 @@
     document.documentElement.lang = chosen.lang;
     const site = document.getElementById("site");
     document.getElementById("frame").classList.toggle("is-phone", chosen.system === "phone");
+    document.getElementById("frame").classList.toggle("is-tablet", chosen.system === "tablet");
+    const signpath = text.signpath((href, name) => external(href, name, text));
     site.innerHTML = `
       <section class="help"><div class="wrap"><p>${text.help}<span><a href="#">${text.helpLink}</a>${text.helpRest}</span></p></div></section>
-      <footer class="site-footer"><div class="wrap">
+      <footer class="site-footer"><div class="footer-mark">${EMBLEM}</div><div class="wrap">
         <div class="footer-columns">
-          ${column(text.headings.legal, [`<a href="#">${text.legal}</a>`, external(`${REPOSITORY}/blob/main/LICENSE`, text.license, text)])}
+          ${column(text.headings.legal, [`<a href="#">${text.legal}</a>`, `<a href="#">${text.privacy}</a>`, `<a href="#">${text.signing}</a>`, external(`${REPOSITORY}/blob/main/LICENSE`, text.license, text)])}
           ${column(text.headings.project, [external(REPOSITORY, text.source, text), `<a href="#">${text.patchNotes}</a>`])}
           ${column(text.headings.community, [external(INVITE, text.discord, text)])}
           ${column(text.headings.tools, [external(PATHWEAVER, text.pathweaver, text)])}
         </div>
         <div class="footer-end">
-          <p>${text.disclaimer}</p>
+          <div class="footer-notes"><p>${text.disclaimer}</p><p>${signpath}</p></div>
           <p class="footer-brand">Exile Market ${external("https://sylent.art", text.author, text, ' class="footer-by"')}</p>
         </div>
       </div></footer>
@@ -339,6 +363,10 @@
     gridFluid(document.querySelector(".site-footer"), 40, "#e5383b");
   };
 
+  const keepAddress = () => history.replaceState(null, "", `?${new URLSearchParams(chosen)}`);
+  // The emblem of src/assets/brand/icon.svg, in the red of the text color of the watermark.
+  const EMBLEM = `<svg viewBox="12 12 76 76" aria-hidden="true"><defs><path id="mark-blade" d="M50 13 L54.6 21 L50 31 L45.4 21 Z"/><path id="mark-small" d="M50 14 L53 22 L50 28 L47 22 Z"/></defs><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="21.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><g fill="currentColor">${[0, 90, 180, 270].map((angle) => `<use href="#mark-blade" transform="rotate(${angle} 50 50)"/>`).join("")}${[45, 135, 225, 315].map((angle) => `<use href="#mark-small" transform="rotate(${angle} 50 50)"/>`).join("")}<path d="M50 39 L58 50 L50 61 L42 50 Z"/></g></svg>`;
+
   function renderTabs() {
     const button = (key, value, label) =>
       `<button type="button" data-key="${key}" data-value="${value}" aria-pressed="${chosen[key] === value}">${label}</button>`;
@@ -350,7 +378,7 @@
     const button = event.target.closest("button[data-key]");
     if (!button) return;
     chosen[button.dataset.key] = button.dataset.value;
-    history.replaceState(null, "", `?${new URLSearchParams(chosen)}`);
+    keepAddress();
     renderTabs();
     render();
     startFooterFluid();

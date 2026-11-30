@@ -10,11 +10,14 @@
 // - every page holds the statistics script on the real domain, and none in the preview;
 // - every page says the language of its address, gives the address of both languages to the search
 //   engines (hreflang), and links to the other language, each page pointing back to the other;
-// - every GitHub link leads to the repository of src/lib/application.ts, or to an address of
-//   `otherGithubLinks`: linkinator skips the external links, so an account renamed and claimed
-//   by someone else would go unnoticed;
+// - every GitHub link leads to the repository of src/lib/application.ts or to an address of
+//   `otherGithubLinks` (the credits, the owner's account): linkinator skips the external links, so
+//   an account renamed and claimed by someone else would go unnoticed;
 // - every link to another site opens in a new tab and says so to screen readers, in the language
-//   of the page (src/lib/external-link.ts), except the download buttons, which start a file.
+//   of the page (src/lib/external-link.ts), except the download buttons, which start a file;
+// - every page but the not-found one shows what the SignPath Foundation asks of the home page and
+//   the download page (specs.md, Code signing policy): its sentence, word for word in English,
+//   with its two links, and the links to the privacy policy and the code signing policy.
 // Run after `npm run build`, or on a build under a base: `node scripts/check-urls.mjs <folder> <base>`.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -31,9 +34,15 @@ const repository = readFileSync("src/lib/application.ts", "utf8").match(
   /export const repository = "([^"]+)"/,
 )?.[1];
 if (!repository) throw new Error("no repository in src/lib/application.ts");
-/** The GitHub links of the site that don't lead to the application (the credits). */
+/** The GitHub account of the owner, named in the code signing policy, read from the same file. */
+const ownerAccount = readFileSync("src/lib/application.ts", "utf8").match(
+  /export const ownerAccount = "([^"]+)"/,
+)?.[1];
+if (!ownerAccount) throw new Error("no ownerAccount in src/lib/application.ts");
+/** The GitHub links of the site that don't lead to the application: the credits, the owner. */
 const otherGithubLinks = [
   "https://github.com/mrdoob/three.js/blob/dev/LICENSE",
+  ownerAccount,
 ];
 
 /** What a screen reader hears at the end of a link to another site, in each language. */
@@ -178,6 +187,39 @@ const languageErrors = (file, html, canonical) => {
   }
 };
 
+/** The sentence of the SignPath Foundation, as its terms write it, and its translation. */
+const signpathSentences = {
+  en: "Free code signing provided by SignPath.io, certificate by SignPath Foundation",
+  fr: "Signature de code gratuite fournie par SignPath.io, certificat de la SignPath Foundation",
+};
+/** The privacy policy and the code signing policy, as src/lib/i18n.ts routes them. */
+const policyPaths = {
+  en: ["/privacy-policy/", "/code-signing-policy/"],
+  fr: ["/fr/politique-de-confidentialite/", "/fr/politique-de-signature/"],
+};
+
+/** Checks the sentence of SignPath, its links and the links to the two policies. */
+const signingErrors = (file, html) => {
+  const lang = file.startsWith("fr/") ? "fr" : "en";
+  const text = html
+    .replace(/<span class="visually-hidden">.*?<\/span>/g, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ");
+  if (!text.includes(signpathSentences[lang])) {
+    errors.push(`${file}: no sentence of SignPath`);
+  }
+  for (const link of ["https://about.signpath.io", "https://signpath.org"]) {
+    if (!html.includes(`<a href="${link}"`)) {
+      errors.push(`${file}: no link to ${link}`);
+    }
+  }
+  for (const path of policyPaths[lang]) {
+    if (!html.includes(`href="${base}${path}"`)) {
+      errors.push(`${file}: no link to ${base}${path}`);
+    }
+  }
+};
+
 /** Checks that the not-found page holds both languages, with a link to each home page. */
 const notFoundErrors = (file, html) => {
   if (!html.includes(`<html lang="en"`)) {
@@ -235,7 +277,10 @@ for (const file of htmlFiles) {
   }
   if (image) errors.push(...newTabErrors(file, html, new URL(image).origin));
   if (file === "404.html") notFoundErrors(file, html);
-  else languageErrors(file, html, canonical);
+  else {
+    languageErrors(file, html, canonical);
+    signingErrors(file, html);
+  }
 }
 
 // The sitemap lists pages that exist, and no redirect or not-found page.

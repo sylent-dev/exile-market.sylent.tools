@@ -1,11 +1,18 @@
 ---
 // The footer of every page (docs/branding.md, Footer by category): four headings with their links,
 // side by side on a computer, two by two on a tablet and one under the other on a phone, then the
-// disclaimer asked by the developer documentation of Grinding Gear Games, and the name and the
-// author at the bottom right.
+// disclaimer asked by the developer documentation of Grinding Gear Games, the sentence asked by the
+// SignPath Foundation (specs.md, Code signing policy), and the name and the author at the bottom
+// right, with the red emblem as a watermark behind, cut by the bottom of the page.
 // The red fluid runs on its grid as on the others (.grid-footer, src/lib/grid-fluid.ts). The
 // not-found page, which holds both languages and has no twin, keeps only the name and the author.
-import { discordInvite, pathweaver, repository } from "../lib/application";
+import {
+  discordInvite,
+  license,
+  pathweaver,
+  repository,
+} from "../lib/application";
+import { withNewTabs } from "../lib/external-link";
 import { type Lang, type PageId, routes, ui } from "../lib/i18n";
 import ExternalLink from "./external-link.astro";
 import { href } from "../lib/url";
@@ -21,6 +28,7 @@ const { headings } = texts.footer;
 ---
 
 <footer class="site-footer grid-footer">
+  {page && <div class="footer-mark" aria-hidden="true" />}
   <div class="wrap">
     {page && (
       <div class="footer-columns">
@@ -31,10 +39,15 @@ const { headings } = texts.footer;
               <a href={href(routes.legal[lang])}>{texts.footer.legal}</a>
             </li>
             <li>
-              <ExternalLink
-                href={`${repository}/blob/main/LICENSE`}
-                pageLang={lang}
-              >
+              <a href={href(routes.privacy[lang])}>{texts.footer.privacy}</a>
+            </li>
+            <li>
+              <a href={href(routes.codeSigning[lang])}>
+                {texts.footer.codeSigning}
+              </a>
+            </li>
+            <li>
+              <ExternalLink href={license} pageLang={lang}>
                 {texts.footer.license}
               </ExternalLink>
             </li>
@@ -78,7 +91,12 @@ const { headings } = texts.footer;
       </div>
     )}
     <div class="footer-end">
-      {page && <p>{texts.footer.disclaimer}</p>}
+      {page && (
+        <div class="footer-notes">
+          <p>{texts.footer.disclaimer}</p>
+          <p set:html={withNewTabs(texts.footer.signpath, lang)} />
+        </div>
+      )}
       <p class:list={["site-brand", "footer-brand", { "is-alone": !page }]}>
         {texts.site.name}
         <ExternalLink
@@ -99,6 +117,7 @@ const { headings } = texts.footer;
     --grid-step: var(--grid-step-footer);
 
     container-type: inline-size;
+    overflow: clip;
     padding-block: var(--space-10) var(--space-8);
     background-image: var(--grid-image);
     background-size: var(--grid-step) var(--grid-step);
@@ -110,6 +129,25 @@ const { headings } = texts.footer;
   .site-footer > :global(.grid-fluid) {
     inset: 0;
     mask-image: none;
+  }
+
+  /* The red emblem, its center at 75 % of the width, its lower part cut by the bottom of the page
+     (owner, 2026-11-30); over the grid and its fluid, which come before it, under the text. */
+  .footer-mark {
+    position: absolute;
+    z-index: -1;
+    bottom: calc(-1 * var(--watermark-cut) * var(--watermark-size));
+    left: var(--watermark-x);
+    width: var(--watermark-size);
+    aspect-ratio: 1;
+    background: var(--color-accent);
+    opacity: var(--watermark-opacity);
+    transform: translateX(-50%);
+
+    /* The white emblem as a mask, which takes its red from the background (the inner ring keeps its
+       55 %), in the stylesheet that every page shares. */
+    mask: url("../assets/brand/emblem.svg") center / contain no-repeat;
+    pointer-events: none;
   }
 
   .footer-columns {
@@ -188,14 +226,28 @@ const { headings } = texts.footer;
     margin-top: var(--space-3);
   }
 
+  .footer-notes {
+    display: grid;
+    gap: var(--space-1);
+  }
+
   /* Like the links under the download buttons: red, white under the pointer, without an
      underline. */
-  a {
+  a,
+  .footer-notes :global(a) {
     color: var(--color-accent);
     text-decoration: none;
   }
 
-  a:hover {
+  /* Inside the sentence of SignPath, a link is also underlined, as in the text of the pages: its
+     red alone would tell it from the grey around it (WCAG 1.4.1). */
+  .footer-notes :global(a) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-link-line);
+  }
+
+  a:hover,
+  .footer-notes :global(a:hover) {
     color: var(--color-text);
   }
 

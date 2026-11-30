@@ -2,6 +2,12 @@
 
 The detail of the steps of [roadmap.md](../roadmap.md) whose pull request is merged, the most recent first. `roadmap.md` keeps one line per step done.
 
+## 5k. The footer by category
+
+Pull request: [#45](https://github.com/sylent-dev/exile-market.sylent.tools/pull/45).
+
+A taller footer, its links sorted under four headings (owner, 2026-11-28 and 2026-11-29): « Legal » / « Informations légales » (the legal notice, « License GPL » / « Licence GPL »), « Project » / « Projet » (the source code, kept on Claude Code's advice, and the patch notes), « Community » / « Communauté » (Discord), « Other tools » / « Autres outils » (Pathweaver, at `https://pathweaver.sylent.tools`, with an exception for the owner's own tools in `CLAUDE.md`); the disclaimer on its own last row and the name with « by Sylent » at the bottom right; the headings as red blades with an outline behind (variant X3 with B2 of `docs/mockups/footer.html`); side by side on a computer, two by two on a tablet, one under the other on a phone; the red fluid on the grid of the footer too; the not-found page keeps the name only. `scripts/check-grid-fluid.mjs` now checks that each fluid covers its grid, and `scripts/check-overflow.mjs` also loads 768 and 900 px. Tools: structure (a drawing of the categories), wireframe (lead A, removed with the step), mock-up, specifications, build, code review.
+
 ## 5j. Stylelint 18
 
 Pull request: [#43](https://github.com/sylent-dev/exile-market.sylent.tools/pull/43).
