@@ -24,6 +24,14 @@ export const routes = {
   home: { en: "/", fr: "/fr/" },
   legal: { en: "/legal/", fr: "/fr/mentions-legales/" },
   patchNotes: { en: "/patch-notes/", fr: "/fr/notes-de-version/" },
+  privacy: {
+    en: "/privacy-policy/",
+    fr: "/fr/politique-de-confidentialite/",
+  },
+  codeSigning: {
+    en: "/code-signing-policy/",
+    fr: "/fr/politique-de-signature/",
+  },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type PageId = keyof typeof routes;

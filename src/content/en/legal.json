@@ -1,6 +1,6 @@
 {
   "title": "Legal notice · Exile Market",
-  "description": "The publisher and the host of the site, and how it counts its visits.",
+  "description": "The publisher and the host of the site, and its credits.",
   "heading": "Legal notice",
   "back": "Back to the home page",
   "sections": [
@@ -21,10 +21,9 @@
       ]
     },
     {
-      "heading": "Statistics",
+      "heading": "Personal data",
       "lines": [
-        "The site counts its visits with GoatCounter, without a cookie and without storing anything in your browser: pages, source of the visit, browser, system, screen size, country. The counts are anonymous and hosted by GoatCounter. <a href=\"https://www.goatcounter.com/help/privacy\">Read its privacy policy</a>.",
-        "The site has no form and collects nothing else."
+        "What the site counts, and what the application sends, are in the <a href=\"{privacy}\">privacy policy</a>."
       ]
     },
     {

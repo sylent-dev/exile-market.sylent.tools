@@ -1,6 +1,6 @@
 {
   "title": "Mentions légales · Exile Market",
-  "description": "L’éditeur et l’hébergeur du site, et la façon dont il compte ses visites.",
+  "description": "L’éditeur et l’hébergeur du site, et ses crédits.",
   "heading": "Mentions légales",
   "back": "Retour à l’accueil",
   "sections": [
@@ -21,10 +21,9 @@
       ]
     },
     {
-      "heading": "Statistiques",
+      "heading": "Données personnelles",
       "lines": [
-        "Le site compte ses visites avec GoatCounter, sans cookie et sans rien stocker dans votre navigateur : pages, provenance de la visite, navigateur, système, taille d’écran, pays. Ces décomptes sont anonymes et hébergés par GoatCounter. <a href=\"https://www.goatcounter.com/help/privacy\">Lire sa politique de confidentialité</a>.",
-        "Le site n’a aucun formulaire et ne collecte rien d’autre."
+        "Ce que le site compte et ce que l’application envoie figurent dans la <a href=\"{privacy}\">politique de confidentialité</a>."
       ]
     },
     {

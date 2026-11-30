@@ -83,7 +83,7 @@
         "id": "windows-alert",
         "question": "Pourquoi Windows affiche-t-il une alerte ?",
         "answers": [
-          "Il n’est pas signé pour l’instant : Windows peut afficher une alerte au premier lancement. Si elle propose « Informations complémentaires », choisissez cette option, puis « Exécuter quand même ». Si elle n’affiche que « OK », validez et relancez l’outil."
+          "Il n’est pas signé <a href=\"{codeSigning}\">pour l’instant</a> : Windows peut afficher une alerte au premier lancement. Si elle propose « Informations complémentaires », choisissez cette option, puis « Exécuter quand même ». Si elle n’affiche que « OK », validez et relancez l’outil."
         ]
       },
       {

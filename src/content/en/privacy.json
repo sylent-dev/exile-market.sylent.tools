@@ -1,0 +1,63 @@
+{
+  "title": "Privacy policy · Exile Market",
+  "description": "What the Exile Market application sends and keeps, and what this site counts.",
+  "heading": "Privacy policy",
+  "back": "Back to the home page",
+  "sections": [
+    {
+      "heading": "In short",
+      "lines": [
+        "Exile Market asks for no account and has no telemetry, no counter and no advertising. Nothing is sold or shared. The application talks to three services only, named below, and keeps its files on your computer."
+      ]
+    },
+    {
+      "heading": "What the application sends",
+      "lines": [
+        "poe2scout (api.poe2scout.com), a public price database: the application asks for the prices of your league, category by category, at launch, when you change league, then every hour. A copied item is priced from these local data, without a request.",
+        "The official trade site (www.pathofexile.com, fr.pathofexile.com): the search built from the item you copied, only when you click the search or the refresh, never in the background; and, once a day, the names of the items and the templates of the stats. No account and no session cookie.",
+        "GitHub (api.github.com): the latest published version, once at launch, for the update notice.",
+        "Each request says only the name of the application, its version and the address of its repository, for example <code>{userAgent}</code>, besides the IP address that any service sees."
+      ]
+    },
+    {
+      "heading": "The bug report",
+      "lines": [
+        "The application sends nothing itself. Its “Report a bug” button opens the bug report form of GitHub in your browser, filled with what you see in its preview: the version, the system, the languages, the league, the settings, the last lines of the log, and the item shown if you leave its box checked. You sign in to your own GitHub account and send it, or not.",
+        "The log never holds the texts copied outside the game, and writes your home folder as ~ and the names of the other windows as “another window”."
+      ]
+    },
+    {
+      "heading": "The clipboard",
+      "lines": [
+        "The application reads the text you copy in the game to price it. A text copied elsewhere is neither kept nor written to the log."
+      ]
+    },
+    {
+      "heading": "On your computer only",
+      "lines": [
+        "The settings (settings.toml, window.ron), the cache (the prices, the names of the items, the wait and the limits of the trade site, a lock file) and the log stay on your computer."
+      ]
+    },
+    {
+      "heading": "The pages it opens",
+      "lines": [
+        "Some buttons open a page in your browser: the trade site, the release page on GitHub, the Ko-fi page. Those sites apply their own privacy policies."
+      ]
+    },
+    {
+      "heading": "This site",
+      "lines": [
+        "The site counts its visits with GoatCounter, without a cookie and without storing anything in your browser: pages, source of the visit, browser, system, screen size, country. The counts are anonymous and hosted by GoatCounter. <a href=\"https://www.goatcounter.com/help/privacy\">Read its privacy policy</a>.",
+        "GitHub, which hosts the site (GitHub Pages), logs the IP address of each visitor for security purposes. <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">Read its privacy statement</a>.",
+        "The site has no form and collects nothing else."
+      ]
+    },
+    {
+      "heading": "Contact",
+      "lines": [
+        "For a question about this policy: <a href=\"{issues}\">open an issue on GitHub</a>.",
+        "Updated on November 30, 2026."
+      ]
+    }
+  ]
+}

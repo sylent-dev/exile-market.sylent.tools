@@ -1,0 +1,45 @@
+{
+  "title": "Politique de signature de code · Exile Market",
+  "description": "Qui signe l’exécutable Windows d’Exile Market, comment chaque signature est approuvée, et où l’exécutable est construit.",
+  "heading": "Politique de signature de code",
+  "back": "Retour à l’accueil",
+  "sections": [
+    {
+      "heading": "Signature de code",
+      "lines": [
+        "{signpath}.",
+        "La signature est en cours de mise en place avec la SignPath Foundation : l’exécutable Windows de la version actuelle n’est pas encore signé."
+      ]
+    },
+    {
+      "heading": "Équipe",
+      "lines": [
+        "Auteurs, qui écrivent le code : <a href=\"{owner}\">Sylent</a>.",
+        "Relecteurs, qui relisent chaque modification : <a href=\"{owner}\">Sylent</a>.",
+        "Approbateurs, qui approuvent chaque demande de signature : <a href=\"{owner}\">Sylent</a>.",
+        "Sylent est l’unique membre de l’équipe et tient les trois rôles."
+      ]
+    },
+    {
+      "heading": "Construction et signature",
+      "lines": [
+        "Seul l’exécutable Windows d’Exile Market est signé.",
+        "Il est construit par GitHub Actions à partir du code source du <a href=\"{repository}\">dépôt public</a>, par son workflow <a href=\"{workflow}\">release.yml</a>, jamais sur un ordinateur personnel.",
+        "Chaque demande de signature est approuvée à la main par un approbateur.",
+        "Chaque version liste les sommes de contrôle de ses fichiers (SHA256SUMS.txt)."
+      ]
+    },
+    {
+      "heading": "Licence",
+      "lines": [
+        "Exile Market est un logiciel libre, sous <a href=\"{license}\">licence publique générale GNU, version 3 ou ultérieure</a>."
+      ]
+    },
+    {
+      "heading": "Confidentialité",
+      "lines": [
+        "<a href=\"{privacy}\">La politique de confidentialité</a> indique ce que l’application envoie, et à qui."
+      ]
+    }
+  ]
+}

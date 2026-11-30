@@ -364,7 +364,7 @@
 
   const keepAddress = () => history.replaceState(null, "", `?${new URLSearchParams(chosen)}`);
   // The emblem of src/assets/brand/icon.svg, in the red of the text color of the watermark.
-  const EMBLEM = `<svg viewBox="12 12 76 76" aria-hidden="true"><defs><path id="mark-blade" d="M50 13 L54.6 21 L50 31 L45.4 21 Z"/><path id="mark-small" d="M50 14 L53 22 L50 28 L47 22 Z"/></defs><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="21.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><g fill="currentColor">${[0, 90, 180, 270].map((angle) => `<use href="#mark-blade" transform="rotate(${angle} 50 50)"/>`).join("")}${[45, 135, 225, 315].map((angle) => `<use href="#mark-small" transform="rotate(${angle} 50 50)"/>`).join("")}</g></svg>`;
+  const EMBLEM = `<svg viewBox="12 12 76 76" aria-hidden="true"><defs><path id="mark-blade" d="M50 13 L54.6 21 L50 31 L45.4 21 Z"/><path id="mark-small" d="M50 14 L53 22 L50 28 L47 22 Z"/></defs><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="21.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><g fill="currentColor">${[0, 90, 180, 270].map((angle) => `<use href="#mark-blade" transform="rotate(${angle} 50 50)"/>`).join("")}${[45, 135, 225, 315].map((angle) => `<use href="#mark-small" transform="rotate(${angle} 50 50)"/>`).join("")}<path d="M50 39 L58 50 L50 61 L42 50 Z"/></g></svg>`;
 
   function renderTabs() {
     const button = (key, value, label) =>

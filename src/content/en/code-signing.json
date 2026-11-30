@@ -1,0 +1,45 @@
+{
+  "title": "Code signing policy · Exile Market",
+  "description": "Who signs the Windows executable of Exile Market, how each signature is approved, and where the executable is built.",
+  "heading": "Code signing policy",
+  "back": "Back to the home page",
+  "sections": [
+    {
+      "heading": "Code signing",
+      "lines": [
+        "{signpath}.",
+        "Code signing is being set up with the SignPath Foundation: the Windows executable of the current version isn’t signed yet."
+      ]
+    },
+    {
+      "heading": "Team",
+      "lines": [
+        "Authors, who write the code: <a href=\"{owner}\">Sylent</a>.",
+        "Reviewers, who review each change: <a href=\"{owner}\">Sylent</a>.",
+        "Approvers, who approve each signing request: <a href=\"{owner}\">Sylent</a>.",
+        "Sylent is the only member of the team and holds the three roles."
+      ]
+    },
+    {
+      "heading": "Build and signing",
+      "lines": [
+        "Only the Windows executable of Exile Market is signed.",
+        "It is built by GitHub Actions from the source code of <a href=\"{repository}\">the public repository</a>, by its workflow <a href=\"{workflow}\">release.yml</a>, never on a personal computer.",
+        "Each signing request is approved by hand by an approver.",
+        "Each release lists the checksums of its files (SHA256SUMS.txt)."
+      ]
+    },
+    {
+      "heading": "License",
+      "lines": [
+        "Exile Market is free software, under the <a href=\"{license}\">GNU General Public License, version 3 or later</a>."
+      ]
+    },
+    {
+      "heading": "Privacy",
+      "lines": [
+        "<a href=\"{privacy}\">The privacy policy</a> says what the application sends, and to whom."
+      ]
+    }
+  ]
+}

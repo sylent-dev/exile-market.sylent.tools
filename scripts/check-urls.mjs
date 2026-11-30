@@ -10,9 +10,9 @@
 // - every page holds the statistics script on the real domain, and none in the preview;
 // - every page says the language of its address, gives the address of both languages to the search
 //   engines (hreflang), and links to the other language, each page pointing back to the other;
-// - every GitHub link leads to the repository of src/lib/application.ts, or to an address of
-//   `otherGithubLinks`: linkinator skips the external links, so an account renamed and claimed
-//   by someone else would go unnoticed;
+// - every GitHub link leads to the repository of src/lib/application.ts or to an address of
+//   `otherGithubLinks` (the credits, the owner's account): linkinator skips the external links, so
+//   an account renamed and claimed by someone else would go unnoticed;
 // - every link to another site opens in a new tab and says so to screen readers, in the language
 //   of the page (src/lib/external-link.ts), except the download buttons, which start a file.
 // Run after `npm run build`, or on a build under a base: `node scripts/check-urls.mjs <folder> <base>`.
@@ -31,9 +31,15 @@ const repository = readFileSync("src/lib/application.ts", "utf8").match(
   /export const repository = "([^"]+)"/,
 )?.[1];
 if (!repository) throw new Error("no repository in src/lib/application.ts");
-/** The GitHub links of the site that don't lead to the application (the credits). */
+/** The GitHub account of the owner, named in the code signing policy, read from the same file. */
+const ownerAccount = readFileSync("src/lib/application.ts", "utf8").match(
+  /export const ownerAccount = "([^"]+)"/,
+)?.[1];
+if (!ownerAccount) throw new Error("no ownerAccount in src/lib/application.ts");
+/** The GitHub links of the site that don't lead to the application: the credits, the owner. */
 const otherGithubLinks = [
   "https://github.com/mrdoob/three.js/blob/dev/LICENSE",
+  ownerAccount,
 ];
 
 /** What a screen reader hears at the end of a link to another site, in each language. */
