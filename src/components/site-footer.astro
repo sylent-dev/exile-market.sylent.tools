@@ -6,7 +6,6 @@
 // right, with the red emblem as a watermark behind, cut by the bottom of the page.
 // The red fluid runs on its grid as on the others (.grid-footer, src/lib/grid-fluid.ts). The
 // not-found page, which holds both languages and has no twin, keeps only the name and the author.
-import emblem from "../assets/brand/emblem.svg?raw";
 import {
   discordInvite,
   license,
@@ -26,19 +25,10 @@ interface Props {
 const { lang, page } = Astro.props;
 const texts = ui(lang);
 const { headings } = texts.footer;
-// The white emblem as the mask of the watermark, which takes its red from the CSS (the inner ring
-// keeps its 55 %): an image of the page, without a request nor the ids of the emblem of the header.
-const watermark = `url("data:image/svg+xml,${encodeURIComponent(emblem)}")`;
 ---
 
 <footer class="site-footer grid-footer">
-  {page && (
-    <div
-      class="footer-mark"
-      style={`--emblem: ${watermark}`}
-      aria-hidden="true"
-    />
-  )}
+  {page && <div class="footer-mark" aria-hidden="true" />}
   <div class="wrap">
     {page && (
       <div class="footer-columns">
@@ -153,7 +143,10 @@ const watermark = `url("data:image/svg+xml,${encodeURIComponent(emblem)}")`;
     background: var(--color-accent);
     opacity: var(--watermark-opacity);
     transform: translateX(-50%);
-    mask: var(--emblem) center / contain no-repeat;
+
+    /* The white emblem as a mask, which takes its red from the background (the inner ring keeps its
+       55 %), in the stylesheet that every page shares. */
+    mask: url("../assets/brand/emblem.svg") center / contain no-repeat;
     pointer-events: none;
   }
 
@@ -233,17 +226,24 @@ const watermark = `url("data:image/svg+xml,${encodeURIComponent(emblem)}")`;
     margin-top: var(--space-3);
   }
 
-  /* Like the links under the download buttons: red, white under the pointer, without an
-     underline. */
   .footer-notes {
     display: grid;
     gap: var(--space-1);
   }
 
+  /* Like the links under the download buttons: red, white under the pointer, without an
+     underline. */
   a,
   .footer-notes :global(a) {
     color: var(--color-accent);
     text-decoration: none;
+  }
+
+  /* Inside the sentence of SignPath, a link is also underlined, as in the text of the pages: its
+     red alone would tell it from the grey around it (WCAG 1.4.1). */
+  .footer-notes :global(a) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-link-line);
   }
 
   a:hover,

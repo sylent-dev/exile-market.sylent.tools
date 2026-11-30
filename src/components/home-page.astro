@@ -1,12 +1,14 @@
 ---
 // The home page, in the language of its route (src/pages/index.astro, src/pages/fr/index.astro).
 // Its texts are in src/content/<lang>/home.json; a text may hold a link or a key, hence set:html,
-// on texts that come only from those files; `{codeSigning}` stands for the code signing policy.
+// on texts that come only from those files; `{codeSigning}` stands for the code signing policy
+// (src/lib/fill.ts).
 import en from "../content/en/home.json";
 import fr from "../content/fr/home.json";
 import SiteLayout from "../layouts/site-layout.astro";
 import { issues } from "../lib/application";
 import { withNewTabs } from "../lib/external-link";
+import { fill } from "../lib/fill";
 import { type Lang, routes } from "../lib/i18n";
 import { href } from "../lib/url";
 import DownloadArea from "./download-area.astro";
@@ -90,10 +92,9 @@ const page = pages[lang];
                 {answers.map((answer) => (
                   <p
                     set:html={withNewTabs(
-                      answer.replaceAll(
-                        "{codeSigning}",
-                        href(routes.codeSigning[lang]),
-                      ),
+                      fill(answer, {
+                        codeSigning: href(routes.codeSigning[lang]),
+                      }),
                       lang,
                     )}
                   />

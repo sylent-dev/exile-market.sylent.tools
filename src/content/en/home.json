@@ -83,7 +83,7 @@
         "id": "windows-alert",
         "question": "Why does Windows show an alert?",
         "answers": [
-          "It isn’t signed <a href=\"{codeSigning}\">for now</a>, so Windows may show a warning at the first launch. If it offers “More info”, choose it, then “Run anyway”. If it only offers OK, confirm and start the tool again."
+          "It isn’t signed for now (<a href=\"{codeSigning}\">see the code signing policy</a>), so Windows may show a warning at the first launch. If it offers “More info”, choose it, then “Run anyway”. If it only offers OK, confirm and start the tool again."
         ]
       },
       {

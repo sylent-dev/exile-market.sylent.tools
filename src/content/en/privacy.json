@@ -13,9 +13,9 @@
     {
       "heading": "What the application sends",
       "lines": [
-        "poe2scout (api.poe2scout.com), a public price database: the application asks for the prices of your league, category by category, at launch, when you change league, then every hour. A copied item is priced from these local data, without a request.",
-        "The official trade site (www.pathofexile.com, fr.pathofexile.com): the search built from the item you copied, only when you click the search or the refresh, never in the background; and, once a day, the names of the items and the templates of the stats. No account and no session cookie.",
-        "GitHub (api.github.com): the latest published version, once at launch, for the update notice.",
+        "poe2scout (api.poe2scout.com), a public price database: the application asks for the prices of your league, category by category, at launch, when you change league, then every hour. A copied item is priced from these local data, without a request. <a href=\"https://poe2scout.com/privacy\">Its privacy policy</a>.",
+        "The official trade site (www.pathofexile.com, fr.pathofexile.com): the search built from the item you copied, only when you click the search or the refresh, never in the background; and, once a day, the names of the items and the templates of the stats. No account and no session cookie. <a href=\"https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy\">Its privacy notice</a>.",
+        "GitHub (api.github.com): the latest published version, once at launch, for the update notice. <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">Its privacy statement</a>.",
         "Each request says only the name of the application, its version and the address of its repository, for example <code>{userAgent}</code>, besides the IP address that any service sees."
       ]
     },
@@ -23,13 +23,13 @@
       "heading": "The bug report",
       "lines": [
         "The application sends nothing itself. Its “Report a bug” button opens the bug report form of GitHub in your browser, filled with what you see in its preview: the version, the system, the languages, the league, the settings, the last lines of the log, and the item shown if you leave its box checked. You sign in to your own GitHub account and send it, or not.",
-        "The log never holds the texts copied outside the game, and writes your home folder as ~ and the names of the other windows as “another window”."
+        "The log stays on your computer. It never holds the texts copied outside the game, and writes your home folder as ~; in the report, the names of the other windows become “another window”."
       ]
     },
     {
       "heading": "The clipboard",
       "lines": [
-        "The application reads the text you copy in the game to price it. A text copied elsewhere is neither kept nor written to the log."
+        "While it runs, the application reads each text you copy, to know whether it is an item of the game. Any other text is ignored: neither kept nor written to the log."
       ]
     },
     {

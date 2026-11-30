@@ -13,9 +13,9 @@
     {
       "heading": "Ce que l’application envoie",
       "lines": [
-        "poe2scout (api.poe2scout.com), une base de prix publique : l’application demande les prix de votre ligue, catégorie par catégorie, au lancement, quand vous changez de ligue, puis toutes les heures. Un objet copié est estimé à partir de ces données locales, sans requête.",
-        "Le site d’échange officiel (www.pathofexile.com, fr.pathofexile.com) : la recherche construite à partir de l’objet copié, seulement quand vous cliquez sur la recherche ou le rafraîchissement, jamais en arrière-plan ; et, une fois par jour, les noms des objets et les modèles des statistiques. Ni compte, ni cookie de session.",
-        "GitHub (api.github.com) : la dernière version publiée, une fois au lancement, pour l’avis de mise à jour.",
+        "poe2scout (api.poe2scout.com), une base de prix publique : l’application demande les prix de votre ligue, catégorie par catégorie, au lancement, quand vous changez de ligue, puis toutes les heures. Un objet copié est estimé à partir de ces données locales, sans requête. <a href=\"https://poe2scout.com/privacy\">Sa politique de confidentialité</a>.",
+        "Le site d’échange officiel (www.pathofexile.com, fr.pathofexile.com) : la recherche construite à partir de l’objet copié, seulement quand vous cliquez sur la recherche ou le rafraîchissement, jamais en arrière-plan ; et, une fois par jour, les noms des objets et les modèles des statistiques. Ni compte, ni cookie de session. <a href=\"https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy\">Sa politique de confidentialité</a>.",
+        "GitHub (api.github.com) : la dernière version publiée, une fois au lancement, pour l’avis de mise à jour. <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">Sa déclaration de confidentialité</a>.",
         "Chaque requête indique seulement le nom de l’application, sa version et l’adresse de son dépôt, par exemple <code>{userAgent}</code>, en plus de l’adresse IP que tout service voit."
       ]
     },
@@ -23,13 +23,13 @@
       "heading": "Le rapport de bug",
       "lines": [
         "L’application n’envoie rien elle-même. Son bouton « Signaler un bug » ouvre dans votre navigateur le formulaire de rapport de bug de GitHub, prérempli avec ce que vous voyez dans son aperçu : la version, le système, les langues, la ligue, les réglages, les dernières lignes du journal, et l’objet affiché si vous laissez sa case cochée. Vous vous connectez à votre propre compte GitHub et l’envoyez, ou non.",
-        "Le journal n’écrit jamais les textes copiés hors du jeu, et remplace votre dossier personnel par ~ et les noms des autres fenêtres par « another window »."
+        "Le journal reste sur votre ordinateur. Il n’écrit jamais les textes copiés hors du jeu, et écrit votre dossier personnel ~ ; dans le rapport, les noms des autres fenêtres deviennent « another window »."
       ]
     },
     {
       "heading": "Le presse-papiers",
       "lines": [
-        "L’application lit le texte que vous copiez dans le jeu pour l’estimer. Un texte copié ailleurs n’est ni gardé ni écrit dans le journal."
+        "Pendant qu’elle tourne, l’application lit chaque texte copié, pour savoir si c’est un objet du jeu. Tout autre texte est ignoré : ni gardé, ni écrit dans le journal."
       ]
     },
     {

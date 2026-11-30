@@ -4,7 +4,7 @@
 // privacy-policy.astro, code-signing-policy.astro and their French twins). Their texts are in
 // src/content/<lang>/<page>.json; a line may hold a link, hence set:html, on texts that come only
 // from those files and from src/i18n/. A word in braces stands for an address or a text kept in one
-// place: `{issues}`, `{repository}`, `{license}`, `{workflow}` and `{owner}` in
+// place (src/lib/fill.ts): `{issues}`, `{repository}`, `{license}`, `{workflow}` and `{owner}` in
 // src/lib/application.ts, `{privacy}` for the privacy policy, `{signpath}` for the sentence of the
 // SignPath Foundation (the footer shows it too), `{userAgent}` for what the application says it is
 // in each request, with the latest version.
@@ -23,6 +23,7 @@ import {
   repository,
 } from "../lib/application";
 import { withNewTabs } from "../lib/external-link";
+import { fill } from "../lib/fill";
 import { type Lang, routes, ui } from "../lib/i18n";
 import { latestVersion } from "../lib/patch-notes";
 import { href } from "../lib/url";
@@ -50,11 +51,7 @@ const values: Record<string, string> = {
   signpath: ui(lang).footer.signpath,
   userAgent: `exile-market/${latestVersion ?? "x.y.z"} (+${repository})`,
 };
-const fill = (line: string) =>
-  withNewTabs(
-    line.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match),
-    lang,
-  );
+const line = (text: string) => withNewTabs(fill(text, values), lang);
 ---
 
 <SiteLayout
@@ -74,8 +71,8 @@ const fill = (line: string) =>
         {page.sections.map(({ heading, lines }) => (
           <section>
             <h2>{heading}</h2>
-            {lines.map((line) => (
-              <p set:html={fill(line)} />
+            {lines.map((text) => (
+              <p set:html={line(text)} />
             ))}
           </section>
         ))}
