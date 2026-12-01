@@ -127,7 +127,7 @@ Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.
   - the formatter (Prettier) and the linters (`astro check`, ESLint, Stylelint);
   - the production build, without errors or warnings;
   - linkinator on the built site, and `scripts/check-urls.mjs`: every former URL resolves (page or redirect), the redirect, not-found and sitemap are right, every page has its Open Graph tags, every link to another site opens in a new tab and says so to screen readers;
-  - `scripts/check-overflow.mjs`: no page is wider than a phone or computer screen, and no element marked `data-one-line` breaks on two lines.
+  - `scripts/check-overflow.mjs`: no page is wider than a phone or computer screen (up to 2560 px), no element marked `data-one-line` breaks on two lines, and the watermark of the footer stays in the column of the content.
   - `scripts/check-button-line.mjs`: the red line of the outlined buttons covers their border under the pointer.
   - `scripts/check-lightbox.mjs`: the lightboxes of the home page put the page back however they close (no card of the deck left hidden).
   - `scripts/check-grid-fluid.mjs`: the red fluid runs on every grid under a mouse, and never with reduced motion.

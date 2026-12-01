@@ -119,6 +119,10 @@
   --size-media-button-large: 64px;
   --radius-media-button: 3px;
   --gutter: var(--space-5);
+
+  /* The column of the content: its width, with the side margins of a phone (.wrap); the
+     percentage is that of the element that uses it. */
+  --width-column: min(100% - 2 * var(--gutter), var(--width-content));
   --card-padding: var(--space-6);
   --band-padding: var(--space-20);
   --heading-gap: var(--space-8);

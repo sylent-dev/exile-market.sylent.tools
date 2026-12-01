@@ -127,7 +127,7 @@ a:hover {
 
 /* The width of the content, with the side margins of a phone. */
 .wrap {
-  width: min(100% - 2 * var(--gutter), var(--width-content));
+  width: var(--width-column);
   margin-inline: auto;
 }
 

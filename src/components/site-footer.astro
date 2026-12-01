@@ -136,13 +136,12 @@ const { headings } = texts.footer;
      column of the content (.wrap), not of the footer, so that it stays near the name on a wide
      screen instead of drifting to the edge (owner, 2026-12-01). */
   .footer-mark {
-    --content: min(100% - 2 * var(--gutter), var(--width-content));
-
     position: absolute;
     z-index: -1;
     bottom: calc(-1 * var(--watermark-cut) * var(--watermark-size));
     left: calc(
-      (100% - var(--content)) / 2 + var(--watermark-x) * var(--content)
+      (100% - var(--width-column)) / 2 + var(--watermark-x) *
+        var(--width-column)
     );
     width: var(--watermark-size);
     aspect-ratio: 1;

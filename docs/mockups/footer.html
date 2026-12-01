@@ -116,8 +116,8 @@
   .back-to-top { position: absolute; right: var(--space-5); bottom: var(--space-5); display: grid; place-items: center; width: var(--size-top-button); height: var(--size-top-button); border: 1px solid var(--color-button-line); background: var(--color-control); color: var(--color-text-weak); opacity: 0.6; }
   .back-to-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 
-  /* Step 5l (owner, 2026-11-30): the red emblem as a watermark, its center at 75 % of the width of
-     the footer, 320 px wide, at 6 % (10 % took the red links under 4.5:1), its lower 35 % cut by the bottom of the footer on purpose; over
+  /* Step 5l (owner, 2026-11-30): the red emblem as a watermark, its center at 82 % of the column of
+     the content (owner, 2026-12-01), 320 px wide, at 6 % (10 % took the red links under 4.5:1), its lower 35 % cut by the bottom of the footer on purpose; over
      the grid and its fluid, under the text; the same at every width. */
   .site-footer { overflow: hidden; }
   .footer-mark { --content: min(100% - 2 * var(--gutter), var(--width-content)); position: absolute; z-index: -1; left: calc((100% - var(--content)) / 2 + 0.82 * var(--content)); bottom: calc(-0.35 * 320px); width: 320px; height: 320px; color: var(--color-accent); opacity: 0.06; transform: translateX(-50%); pointer-events: none; }
@@ -129,7 +129,7 @@
 <header class="page-header">
   <h1>Step 5l · The code signing policy and the privacy policy</h1>
   <p><strong>Decided (owner, 2026-11-30):</strong> under « Legal », « Privacy policy » and « Code signing policy » between the legal notice and the license. The sentence that the SignPath Foundation asks, word for word on the English pages and translated on the French ones, a second line under the disclaimer (S1; S2, under the links of « Legal », set aside), on every page that has a footer, its two names linked to SignPath.</p>
-  <p><strong>Watermark (owner, 2026-11-30):</strong> the red emblem behind the footer, its center at 75 % of its width, 320 px, at 6 % (10 % chosen first took the red links under 4.5:1, code review), its lower 35 % cut by the bottom on purpose; the same at every width; not on the not-found page.</p>
+  <p><strong>Watermark (owner, 2026-11-30):</strong> the red emblem behind the footer, its center at 82 % of the column of the content (75 % of the whole footer drifted to the edge of a wide screen, owner, 2026-12-01), 320 px, at 6 % (10 % chosen first took the red links under 4.5:1, code review), its lower 35 % cut by the bottom on purpose; the same at every width; not on the not-found page.</p>
   <h1>Step 5k · The footer by category</h1>
   <p><strong>Decided (owner, 2026-11-29):</strong> lead A of the wireframe: four headings side by side, one under the other on a phone, then the disclaimer and « Exile Market / by Sylent » at the bottom right, clear of the back-to-top button, without a line above them. « License GPL » / « Licence GPL ». The links red, as before; Pathweaver, its name alone. See docs/branding.md.</p>
   <p><strong>Grid (owner, 2026-11-29):</strong> the red fluid of the other grids of the site runs along the lines of the footer under a mouse, on its cells of 40 px; never with reduced motion.</p>

@@ -4,7 +4,9 @@
 // that lays the page out does. Each page is loaded in the Chromium of Playwright, then scrolled to
 // the bottom, since some blocks move with the scroll. It also fails on an element marked
 // `data-one-line` (a large title) that takes more than one line or whose text is cut; a value
-// gives the width of the screen from which it must hold (`data-one-line="345"`).
+// gives the width of the screen from which it must hold (`data-one-line="345"`). And it fails on a
+// watermark of the footer whose center leaves the column of the content (.wrap), where it drifted
+// to the edge of a wide screen (owner, 2026-12-01).
 // Run after `npm run build`: `node scripts/check-overflow.mjs [dist]`. Install the browser once
 // with `npx playwright install --only-shell chromium`.
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -16,9 +18,9 @@ const [dist = "dist"] = process.argv.slice(2);
 
 // The narrowest screen still met, the narrowest common Android one and a wider one; then a tablet
 // or a narrow window (where the four columns of the footer once ran past the screen in French),
-// and a small and a large computer screen.
+// a small and a large computer screen, and a 2K one.
 const phones = [320, 360, 412];
-const desktops = [768, 900, 1024, 1440];
+const desktops = [768, 900, 1024, 1440, 2560];
 
 // The phones call themselves an iPhone, as a real phone tells the page what it is: the download
 // area shows a phone its own sentence instead of the buttons (download-area.astro). A phone
@@ -122,6 +124,21 @@ const wrapped = () =>
     return right > limit ? [`« ${text} » cut at ${Math.round(limit)} px`] : [];
   });
 
+// The watermark of the footer whose center isn't inside the column of the content. Runs in the page.
+const watermarkOut = () =>
+  [...document.querySelectorAll(".footer-mark")].flatMap((mark) => {
+    const column = mark.parentElement.querySelector(".wrap");
+    if (!column) return ["the watermark has no column beside it"];
+    const box = mark.getBoundingClientRect();
+    const center = box.left + box.width / 2;
+    const { left, right } = column.getBoundingClientRect();
+    return center < left || center > right
+      ? [
+          `the watermark's center at ${Math.round(center)} px, outside the column (${Math.round(left)} to ${Math.round(right)} px)`,
+        ]
+      : [];
+  });
+
 const pages = pagesOf(dist);
 if (pages.length === 0) {
   console.error(`No page in ${dist}/: build the site first.`);
@@ -164,6 +181,9 @@ try {
           }
           for (const element of await page.evaluate(wrapped)) {
             errors.push(`${path}: ${element} at ${name}`);
+          }
+          for (const problem of await page.evaluate(watermarkOut)) {
+            errors.push(`${path}: ${problem} at ${name}`);
           }
         } catch (error) {
           errors.push(`${path}: not checked at ${name}, ${error.message}`);
