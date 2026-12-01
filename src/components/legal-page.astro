@@ -109,10 +109,11 @@ const line = (text: string) => withNewTabs(fill(text, values), lang);
     margin-top: var(--space-8);
   }
 
-  /* Written like the questions of the home page. */
+  /* Written like the questions of the home page, but white: the headings can't be clicked, the red
+     is left to the links (owner, 2026-12-01). */
   h2 {
     margin-bottom: var(--space-2);
-    color: var(--color-accent);
+    color: var(--color-text);
     font-family: var(--font-text);
     font-size: var(--size-subtitle);
     font-weight: 700;
@@ -122,6 +123,17 @@ const line = (text: string) => withNewTabs(fill(text, values), lang);
 
   p + p {
     margin-top: var(--space-1);
+  }
+
+  /* The links of the texts, like those of the footer: red, white under the pointer, without an
+     underline (owner, 2026-12-01). */
+  section :global(a) {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  section :global(a:hover) {
+    color: var(--color-text);
   }
 
   /* What the application says it is, in the privacy policy: long and without spaces, so it may
