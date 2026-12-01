@@ -131,13 +131,18 @@ const { headings } = texts.footer;
     mask-image: none;
   }
 
-  /* The red emblem, its center at 75 % of the width, its lower part cut by the bottom of the page
-     (owner, 2026-11-30); over the grid and its fluid, which come before it, under the text. */
+  /* The red emblem, its lower part cut by the bottom of the page (owner, 2026-11-30); over the grid
+     and its fluid, which come before it, under the text. Its center stands at --watermark-x of the
+     column of the content (.wrap), not of the footer, so that it stays near the name on a wide
+     screen instead of drifting to the edge (owner, 2026-12-01). */
   .footer-mark {
     position: absolute;
     z-index: -1;
     bottom: calc(-1 * var(--watermark-cut) * var(--watermark-size));
-    left: var(--watermark-x);
+    left: calc(
+      (100% - var(--width-column)) / 2 + var(--watermark-x) *
+        var(--width-column)
+    );
     width: var(--watermark-size);
     aspect-ratio: 1;
     background: var(--color-accent);
@@ -232,18 +237,11 @@ const { headings } = texts.footer;
   }
 
   /* Like the links under the download buttons: red, white under the pointer, without an
-     underline. */
+     underline, in the sentence of SignPath too (owner, 2026-12-01). */
   a,
   .footer-notes :global(a) {
     color: var(--color-accent);
     text-decoration: none;
-  }
-
-  /* Inside the sentence of SignPath, a link is also underlined, as in the text of the pages: its
-     red alone would tell it from the grey around it (WCAG 1.4.1). */
-  .footer-notes :global(a) {
-    text-decoration: underline;
-    text-decoration-color: var(--color-link-line);
   }
 
   a:hover,

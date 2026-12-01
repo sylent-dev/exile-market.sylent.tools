@@ -2,6 +2,12 @@
 
 The detail of the steps of [roadmap.md](../roadmap.md) whose pull request is merged, the most recent first. `roadmap.md` keeps one line per step done.
 
+## 5l. The code signing policy and the privacy policy
+
+Pull request: [#46](https://github.com/sylent-dev/exile-market.sylent.tools/pull/46).
+
+The two pages the application form of the SignPath Foundation asks for (step 21a2 of the application, `docs/code-signing.md` there), before Path of Exile 2 1.0 (2026-12-11). « Code signing policy » / « Politique de signature de code » at `/code-signing-policy/` and `/fr/politique-de-signature/`: the sentence of SignPath with its two links, the roles (authors, reviewers, approvers: the owner alone), each signing approved by hand, the executables built by GitHub Actions from the public repository, the license, and, until the signature ships, that it is requested and the current Windows executable isn't signed yet, without a date. « Privacy policy » / « Politique de confidentialité » at `/privacy-policy/` and `/fr/politique-de-confidentialite/`: what the application sends and to whom (poe2scout, the trade site, GitHub, the bug report sent by the player), what it keeps on the player's machine, and the statistics of the site, moved from the legal notice, which links to it. In the footer, under « Legal », the two pages; on the last row, the sentence of SignPath, on every page from today (owner, 2026-11-29), translated on the French pages; the answer « Why does Windows show an alert? » links to the code signing policy. Tools: mock-up (a tab of `docs/mockups/footer.html`), specifications, build, code review. The code review corrected two sentences of the privacy policy (the log keeps the names of the other windows, only the report replaces them; the application reads every copied text to know whether it is an item), linked the privacy policy of each service, made an unknown `{key}` fail the build (`src/lib/fill.ts`), took the watermark to 6 %, and added to `scripts/check-urls.mjs` the sentence of SignPath, its links and the links to both policies on every page.
+
 ## 5k. The footer by category
 
 Pull request: [#45](https://github.com/sylent-dev/exile-market.sylent.tools/pull/45).
