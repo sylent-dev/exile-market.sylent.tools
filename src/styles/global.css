@@ -101,9 +101,24 @@ a {
   transition: color 0.2s;
 }
 
-a:hover {
+/* Without weight, like the red links below, so that a component styles its own links freely. */
+a:where(:hover) {
   color: var(--color-accent);
   text-decoration-color: currentcolor;
+}
+
+/* The red links: red, white under the pointer or the keyboard focus, without an underline
+   (docs/branding.md). The class goes on the element that holds them, since the links of the texts
+   come from the content files and can't carry one. :where() gives the class no weight, so that a
+   style of a component always wins over it, whatever the order of the style sheets. */
+:where(.red-links) a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+:where(.red-links) a:hover,
+:where(.red-links) a:focus-visible {
+  color: var(--color-text);
 }
 
 :focus-visible {

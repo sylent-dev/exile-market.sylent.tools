@@ -84,7 +84,7 @@ const page = pages[lang];
       </div>
       <div>
         <h2 class="band-heading">{page.questions.heading}</h2>
-        <div class="questions-list">
+        <div class="questions-list red-links">
           {page.questions.items.map(({ id, question, answers }) => (
             <div class="question" id={id}>
               <h3>{question}</h3>
@@ -281,7 +281,7 @@ const page = pages[lang];
     margin-top: var(--space-2);
   }
 
-  /* A grey line, the grey of the Linux button: the red stays for the questions. */
+  /* A grey line, the grey of the Linux button: the red stays for the questions and their links. */
   .risk-text {
     margin-top: var(--space-2);
     padding-left: var(--space-4);

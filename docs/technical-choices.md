@@ -84,7 +84,7 @@ The stack above is confirmed for this site. The JavaScript libraries, if any, an
 - **Design tokens** are the named values of the visual design: `--color-accent: #1d4ed8`, `--space-4: 16px`, `--size-title: 28px`. They are declared once in `src/styles/tokens.css`, and every component uses them (`color: var(--color-accent)`): changing the main color means changing one line.
 - The **breakpoints** can't be CSS variables, since a media query doesn't read them: they are written as numbers in the media queries, and listed in `docs/branding.md`.
 - Component styles live in the `<style>` block of each Astro component, which Astro scopes to that component: a class name in one component cannot break another. A component styles the inside of a child (an SVG logo) with `:global(...)` inside one of its own selectors.
-- The classes shared by every page (`.wrap`, `.visually-hidden`…) are in `src/styles/global.css`.
+- The classes shared by every page (`.wrap`, `.visually-hidden`…) are in `src/styles/global.css`. Among them, `.red-links`, put on the element that holds the red links (a list, a text of the content files): red, white under the pointer or the keyboard focus, without an underline. It is written `:where(.red-links) a`, without weight, so that a style of a component always wins over it.
 - `main` clips what runs past its sides (`overflow-x: clip`), which makes no scroll container, so the sticky blocks keep working: anything that may run past the edge of the screen goes inside `main`.
 
 ## Content

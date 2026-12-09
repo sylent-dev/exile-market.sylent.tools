@@ -22,7 +22,7 @@
     {
       "heading": "The bug report",
       "lines": [
-        "The application sends nothing itself. Its “Report a bug” button opens the bug report form of GitHub in your browser, filled with what you see in its preview: the version, the system, the languages, the league, the settings, the last lines of the log, and the item shown if you leave its box checked. You sign in to your own GitHub account and send it, or not.",
+        "The application sends nothing itself. Its “Report a bug” button opens the bug report form of GitHub in your browser, filled with what you see in its preview: the version, the system, the languages, the league, the settings, the last lines of the log, and the item shown if you leave its box checked. When the application couldn’t read the limits of the trade site, the report also says so in a line “Trade site limits not read:”, with what the trade site wrote, and nothing about you. You sign in to your own GitHub account and send it, or not.",
         "The log stays on your computer. It never holds the texts copied outside the game, and writes your home folder as ~; in the report, the names of the other windows become “another window”."
       ]
     },
@@ -56,7 +56,7 @@
       "heading": "Contact",
       "lines": [
         "For a question about this policy: <a href=\"{issues}\">open an issue on GitHub</a>.",
-        "Updated on November 30, 2026."
+        "Updated on December 9, 2026."
       ]
     }
   ]

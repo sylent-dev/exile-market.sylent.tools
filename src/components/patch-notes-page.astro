@@ -65,7 +65,7 @@ const formatDate = (iso: string) => {
       <ol class="timeline">
         {patchNotes[lang].map(({ version, date, changes, translated }) => (
           <li class="version" id={`v${version}`}>
-            <div class="version-meta">
+            <div class="version-meta red-links">
               <h2>v{version}</h2>
               <time datetime={date}>{formatDate(date)}</time>
               <ExternalLink
@@ -241,15 +241,8 @@ const formatDate = (iso: string) => {
   .version-meta :global(.version-files) {
     flex-basis: 100%;
     margin-top: var(--space-1);
-    color: var(--color-accent);
     font-size: var(--size-small);
     font-weight: 600;
-    text-decoration: none;
-  }
-
-  .version-meta :global(.version-files:hover),
-  .version-meta :global(.version-files:focus-visible) {
-    color: var(--color-text);
   }
 
   .untranslated {

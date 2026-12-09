@@ -80,6 +80,13 @@
         ]
       },
       {
+        "id": "alpha",
+        "question": "Est-il terminé ?",
+        "answers": [
+          "Pas encore : c’est une alpha. Il fait tout ce que décrit cette page, mais des bugs restent possibles : son bouton « Signaler un bug » aide à les corriger."
+        ]
+      },
+      {
         "id": "windows-alert",
         "question": "Pourquoi Windows affiche-t-il une alerte ?",
         "answers": [

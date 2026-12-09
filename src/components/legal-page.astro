@@ -69,7 +69,7 @@ const line = (text: string) => withNewTabs(fill(text, values), lang);
     <div class="wrap">
       <div class="legal">
         {page.sections.map(({ heading, lines }) => (
-          <section>
+          <section class="red-links">
             <h2>{heading}</h2>
             {lines.map((text) => (
               <p set:html={line(text)} />
@@ -123,17 +123,6 @@ const line = (text: string) => withNewTabs(fill(text, values), lang);
 
   p + p {
     margin-top: var(--space-1);
-  }
-
-  /* The links of the texts, like those of the footer: red, white under the pointer, without an
-     underline (owner, 2026-12-01). */
-  section :global(a) {
-    color: var(--color-accent);
-    text-decoration: none;
-  }
-
-  section :global(a:hover) {
-    color: var(--color-text);
   }
 
   /* What the application says it is, in the privacy policy: long and without spaces, so it may
