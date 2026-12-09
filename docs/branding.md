@@ -79,7 +79,7 @@ Links of the footer (owner, 2026-11-08): the same, in red, white under the point
 
 Order of the links under the buttons (owner, 2026-11-08): on a computer, « All versions and checksums » first, right under the buttons since it belongs to the download, then the risk for the account, then « Why does Windows show an alert? », which leads to its question, the first obstacle of a Windows player. On a phone, without buttons, the risk first, then the versions.
 
-Questions (owner, 2026-11-08): in blood red like the small links, but at `--size-subtitle` and in 700, so that they read as titles and not as links; the answers stay in the body color.
+Questions (owner, 2026-11-08): in blood red like the small links, but at `--size-subtitle` and in 700, so that they read as titles and not as links; the answers stay in the body color. The links of the answers are red, white under the pointer or the keyboard focus, without an underline, like those of the legal pages (owner, 2026-12-09): the red keeps 4.2:1 against the white of the answers, above the 3:1 that WCAG 1.4.1 asks of a link without an underline.
 
 Back-to-top button (owner, 2026-11-08): at 60 % opacity at rest, so that it hinders less when it passes over the content; under the pointer or the keyboard focus, fully opaque, with a white chevron, a white border and a nearly opaque background. It scrolls smoothly, and at once when the visitor asked to reduce motion. The name in the footer stays clear of it at every width, the scrollbar included.
 

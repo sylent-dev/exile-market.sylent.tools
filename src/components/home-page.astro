@@ -281,6 +281,19 @@ const page = pages[lang];
     margin-top: var(--space-2);
   }
 
+  /* The links of the answers, like those of the legal pages: red, white under the pointer, without
+     an underline (owner, 2026-12-09). The red keeps 4.2:1 against the white text around it, above
+     the 3:1 that lets a link go without an underline (WCAG 1.4.1). */
+  .question :global(a) {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .question :global(a:hover),
+  .question :global(a:focus-visible) {
+    color: var(--color-text);
+  }
+
   /* A grey line, the grey of the Linux button: the red stays for the questions. */
   .risk-text {
     margin-top: var(--space-2);
