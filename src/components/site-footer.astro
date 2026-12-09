@@ -31,7 +31,7 @@ const { headings } = texts.footer;
   {page && <div class="footer-mark" aria-hidden="true" />}
   <div class="wrap">
     {page && (
-      <div class="footer-columns">
+      <div class="footer-columns red-links">
         <div>
           <h2 data-one-line>{headings.legal}</h2>
           <ul>
@@ -92,7 +92,7 @@ const { headings } = texts.footer;
     )}
     <div class="footer-end">
       {page && (
-        <div class="footer-notes">
+        <div class="footer-notes red-links">
           <p>{texts.footer.disclaimer}</p>
           <p set:html={withNewTabs(texts.footer.signpath, lang)} />
         </div>
@@ -236,19 +236,6 @@ const { headings } = texts.footer;
     gap: var(--space-1);
   }
 
-  /* Like the links under the download buttons: red, white under the pointer, without an
-     underline, in the sentence of SignPath too (owner, 2026-12-01). */
-  a,
-  .footer-notes :global(a) {
-    color: var(--color-accent);
-    text-decoration: none;
-  }
-
-  a:hover,
-  .footer-notes :global(a:hover) {
-    color: var(--color-text);
-  }
-
   /* The disclaimer on the left, the name on the right. */
   .footer-end {
     display: flex;
@@ -289,6 +276,7 @@ const { headings } = texts.footer;
     font-size: var(--size-label);
     font-weight: var(--weight-text);
     letter-spacing: 0;
+    text-decoration: none;
     text-transform: none;
   }
 
