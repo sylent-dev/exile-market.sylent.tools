@@ -22,7 +22,7 @@
     {
       "heading": "Le rapport de bug",
       "lines": [
-        "L’application n’envoie rien elle-même. Son bouton « Signaler un bug » ouvre dans votre navigateur le formulaire de rapport de bug de GitHub, prérempli avec ce que vous voyez dans son aperçu : la version, le système, les langues, la ligue, les réglages, les dernières lignes du journal, et l’objet affiché si vous laissez sa case cochée. Vous vous connectez à votre propre compte GitHub et l’envoyez, ou non.",
+        "L’application n’envoie rien elle-même. Son bouton « Signaler un bug » ouvre dans votre navigateur le formulaire de rapport de bug de GitHub, prérempli avec ce que vous voyez dans son aperçu : la version, le système, les langues, la ligue, les réglages, les dernières lignes du journal, et l’objet affiché si vous laissez sa case cochée. Quand l’application n’a pas pu lire les limites du site d’échange, le rapport le dit aussi dans une ligne « Trade site limits not read: », avec ce que le site d’échange a écrit, et rien sur vous. Vous vous connectez à votre propre compte GitHub et l’envoyez, ou non.",
         "Le journal reste sur votre ordinateur. Il n’écrit jamais les textes copiés hors du jeu, et écrit votre dossier personnel ~ ; dans le rapport, les noms des autres fenêtres deviennent « another window »."
       ]
     },
@@ -56,7 +56,7 @@
       "heading": "Contact",
       "lines": [
         "Pour une question sur cette politique : <a href=\"{issues}\">ouvrez une issue sur GitHub</a>.",
-        "Mise à jour le 30 novembre 2026."
+        "Mise à jour le 9 décembre 2026."
       ]
     }
   ]
