@@ -32,7 +32,10 @@ export const donationsOpen: boolean = true;
 // Discord). The download area and the footer link to it.
 export const discordInvite = "https://discord.gg/nYRxbNankS";
 
-// The owner's other tool for Path of Exile 2, under « Other tools » in the footer (owner,
-// 2026-11-29; CLAUDE.md names the owner's own tools as the exception to naming no other
-// application).
-export const pathweaver = "https://pathweaver.sylent.tools";
+// The owner's other tool for Path of Exile 2, under « Other tools » in the footer, in the language
+// of the page (owner, 2026-11-29, then Filtersmith in place of Pathweaver, closed, 2026-12-30;
+// CLAUDE.md names the owner's own tools as the exception to naming no other application).
+export const filtersmith = {
+  en: "https://filtersmith.sylent.tools/",
+  fr: "https://filtersmith.sylent.tools/fr/",
+} as const;

@@ -8,8 +8,8 @@
 // not-found page, which holds both languages and has no twin, keeps only the name and the author.
 import {
   discordInvite,
+  filtersmith,
   license,
-  pathweaver,
   repository,
 } from "../lib/application";
 import { withNewTabs } from "../lib/external-link";
@@ -82,8 +82,8 @@ const { headings } = texts.footer;
           <h2 data-one-line>{headings.tools}</h2>
           <ul>
             <li>
-              <ExternalLink href={pathweaver} pageLang={lang}>
-                {texts.footer.pathweaver}
+              <ExternalLink href={filtersmith[lang]} pageLang={lang}>
+                {texts.footer.filtersmith}
               </ExternalLink>
             </li>
           </ul>
