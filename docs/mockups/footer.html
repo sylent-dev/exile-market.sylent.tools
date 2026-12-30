@@ -131,7 +131,7 @@
   <p><strong>Decided (owner, 2026-11-30):</strong> under « Legal », « Privacy policy » and « Code signing policy » between the legal notice and the license. The sentence that the SignPath Foundation asks, word for word on the English pages and translated on the French ones, a second line under the disclaimer (S1; S2, under the links of « Legal », set aside), on every page that has a footer, its two names linked to SignPath.</p>
   <p><strong>Watermark (owner, 2026-11-30):</strong> the red emblem behind the footer, its center at 82 % of the column of the content (75 % of the whole footer drifted to the edge of a wide screen, owner, 2026-12-01), 320 px, at 6 % (10 % chosen first took the red links under 4.5:1, code review), its lower 35 % cut by the bottom on purpose; the same at every width; not on the not-found page.</p>
   <h1>Step 5k · The footer by category</h1>
-  <p><strong>Decided (owner, 2026-11-29):</strong> lead A of the wireframe: four headings side by side, one under the other on a phone, then the disclaimer and « Exile Market / by Sylent » at the bottom right, clear of the back-to-top button, without a line above them. « License GPL » / « Licence GPL ». The links red, as before; Pathweaver, its name alone. See docs/branding.md.</p>
+  <p><strong>Decided (owner, 2026-11-29):</strong> lead A of the wireframe: four headings side by side, one under the other on a phone, then the disclaimer and « Exile Market / by Sylent » at the bottom right, clear of the back-to-top button, without a line above them. « License GPL » / « Licence GPL ». The links red, as before; Filtersmith (Pathweaver until 2026-12-30), its name alone. See docs/branding.md.</p>
   <p><strong>Grid (owner, 2026-11-29):</strong> the red fluid of the other grids of the site runs along the lines of the footer under a mouse, on its cells of 40 px; never with reduced motion.</p>
   <p><strong>Headings (owner, 2026-11-29):</strong> « X3 · Red blade » with « B2 · Outline »: white capitals on a blade of deep red, its corner cut, solid, at 80 % of the red; behind it, 5 px right and down, the outline of the same blade at 35 %. The other treatments are in docs/branding.md, Set aside.</p>
 </header>
@@ -147,7 +147,7 @@
 
   const INVITE = "https://discord.gg/nYRxbNankS";
   const REPOSITORY = "https://github.com/sylent-dev/rust-exile-market";
-  const PATHWEAVER = "https://pathweaver.sylent.tools";
+  const FILTERSMITH = "https://filtersmith.sylent.tools/";
   // The texts of src/i18n/<lang>.json and src/content/<lang>/home.json, and the new ones.
   const CONTENT = {
     en: {
@@ -156,7 +156,7 @@
       privacy: "Privacy policy", signing: "Code signing policy",
       signpath: (link) => `Free code signing provided by ${link("https://about.signpath.io", "SignPath.io")}, certificate by ${link("https://signpath.org", "SignPath Foundation")}`,
       legal: "Legal notice", license: "License GPL", source: "Source code", patchNotes: "Patch notes",
-      discord: "Join us on Discord", pathweaver: "Pathweaver",
+      discord: "Join us on Discord", filtersmith: "Filtersmith",
       disclaimer: "This product isn’t affiliated with or endorsed by Grinding Gear Games in any way.",
       author: "by Sylent", newTab: "opens in a new tab", top: "Back to top",
     },
@@ -166,7 +166,7 @@
       privacy: "Politique de confidentialité", signing: "Politique de signature de code",
       signpath: (link) => `Signature de code gratuite fournie par ${link("https://about.signpath.io", "SignPath.io")}, certificat de la ${link("https://signpath.org", "SignPath Foundation")}`,
       legal: "Mentions légales", license: "Licence GPL", source: "Code source", patchNotes: "Notes de version",
-      discord: "Rejoins-nous sur Discord", pathweaver: "Pathweaver",
+      discord: "Rejoins-nous sur Discord", filtersmith: "Filtersmith",
       disclaimer: "Ce produit n’est ni affilié à Grinding Gear Games ni approuvé par ce studio, de quelque manière que ce soit.",
       author: "par Sylent", newTab: "s’ouvre dans un nouvel onglet", top: "Retour en haut",
     },
@@ -191,7 +191,7 @@
           ${column(text.headings.legal, [`<a href="#">${text.legal}</a>`, `<a href="#">${text.privacy}</a>`, `<a href="#">${text.signing}</a>`, external(`${REPOSITORY}/blob/main/LICENSE`, text.license, text)])}
           ${column(text.headings.project, [external(REPOSITORY, text.source, text), `<a href="#">${text.patchNotes}</a>`])}
           ${column(text.headings.community, [external(INVITE, text.discord, text)])}
-          ${column(text.headings.tools, [external(PATHWEAVER, text.pathweaver, text)])}
+          ${column(text.headings.tools, [external(FILTERSMITH, text.filtersmith, text)])}
         </div>
         <div class="footer-end">
           <div class="footer-notes"><p>${text.disclaimer}</p><p>${signpath}</p></div>
